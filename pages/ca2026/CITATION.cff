@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "CA2026: Cellular Automaton Explorer"
+abstract: >-
+  An interactive browser explorer for one-dimensional cellular automata with
+  totalistic, local and descendants rules, multi-cell and multi-row
+  neighborhoods, and batch analyses that classify and tag rules (behaviour
+  class, fields, gliders, lines, chaos, agent survival, evolutionary search).
+authors:
+  - given-names: Andrey
+    family-names: Kypaku
+version: 0.2.0
+date-released: "2026-11-09"
+license: MIT
+repository-code: "https://github.com/Kypaku/ca2026"
+url: "https://kypaku.github.io/pages/ca2026/"
+keywords:
+  - cellular automata
+  - one-dimensional cellular automata
+  - totalistic rules
+  - rule space exploration
+  - gliders
+  - Vue
+  - TypeScript

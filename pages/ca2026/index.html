@@ -2,13 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/pages/ca2026/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/pages/ca2026/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Cellular Automaton Simulator — 1D CA Explorer, Rule Search &amp; Analysis</title>
+    <title>CA2026 — 1D Cellular Automaton Simulator and Rule Search</title>
     <meta
       name="description"
-      content="Interactive one-dimensional cellular automaton simulator: any number of states, totalistic, template (local) and descendant rules, space-time diagrams, batch rule search with automated analyses (classification, fields, gliders, chaos, lines) and tagging."
+      content="Simulate one-dimensional cellular automata with 2–36 states. Compare elementary and totalistic rules, export space-time diagrams, and search for gliders."
     />
     <meta
       name="keywords"
@@ -19,33 +19,63 @@
     <link rel="canonical" href="https://kypaku.github.io/pages/ca2026/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Cellular Automaton Simulator" />
-    <meta property="og:title" content="Cellular Automaton Simulator — 1D CA Explorer" />
+    <meta property="og:site_name" content="CA2026" />
+    <meta property="og:title" content="CA2026 — 1D Cellular Automaton Simulator and Rule Search" />
     <meta
       property="og:description"
-      content="Run one-dimensional cellular automata with any number of states, design rules, render space-time diagrams and batch-search rule space with automated analyses."
+      content="Simulate one-dimensional cellular automata with 2–36 states. Compare elementary and totalistic rules, export space-time diagrams, and search for gliders."
     />
     <meta property="og:url" content="https://kypaku.github.io/pages/ca2026/" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://kypaku.github.io/pages/ca2026/screen1.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="622" />
+    <meta
+      property="og:image:alt"
+      content="Space-time diagram of a 3-state totalistic cellular automaton next to the rule tags and analysis panel"
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cellular Automaton Simulator — 1D CA Explorer" />
+    <meta name="twitter:title" content="CA2026 — 1D Cellular Automaton Simulator and Rule Search" />
     <meta
       name="twitter:description"
-      content="Run one-dimensional cellular automata with any number of states, design rules, render space-time diagrams and batch-search rule space with automated analyses."
+      content="Simulate one-dimensional cellular automata with 2–36 states. Compare elementary and totalistic rules, export space-time diagrams, and search for gliders."
     />
     <meta name="twitter:image" content="https://kypaku.github.io/pages/ca2026/screen1.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Space-time diagram of a 3-state totalistic cellular automaton next to the rule tags and analysis panel"
+    />
 
+    <!--
+      Structured data. 0.2.0 is replaced with the version from package.json
+      at build time (vite.config.ts); tests/seo.test.mjs checks that this block parses
+      and agrees with the canonical URL, Open Graph tags and public/sitemap.xml.
+    -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Cellular Automaton Simulator",
+        "name": "CA2026: Cellular Automaton Explorer",
         "url": "https://kypaku.github.io/pages/ca2026/",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any (web browser)",
         "browserRequirements": "Requires JavaScript and HTML5 canvas",
-        "description": "Interactive explorer for one-dimensional cellular automata: arbitrary state counts, totalistic / template / descendant rules, configurable neighborhood and temporal depth, space-time diagram rendering, large PNG export, and batch analyses that scan rule space and tag rules.",
-        "author": { "@type": "Person", "name": "Kypaku" },
+        "softwareVersion": "0.2.0",
+        "inLanguage": "en",
+        "description": "Interactive explorer for one-dimensional cellular automata with 2–36 states, totalistic, local and descendant rules, configurable neighborhoods and temporal depth, space-time diagram rendering, PNG export and batch rule search.",
+        "featureList": [
+          "2 to 36 cell states, neighborhoods of 3, 5 or 7 cells, up to 8 previous rows",
+          "Totalistic, template (a local transition table, editable as JSON) and descendant rules",
+          "Space-time diagram on canvas, pattern map, PNG export of very large diagrams",
+          "Batch rule analyses: classification, fields, gliders, chaos, absence of lines, custom template search",
+          "Tagging of rules and saving tags to a file"
+        ],
+        "screenshot": "https://kypaku.github.io/pages/ca2026/screen1.jpg",
+        "image": "https://kypaku.github.io/pages/ca2026/screen1.jpg",
+        "license": "https://github.com/Kypaku/ca2026/blob/master/LICENSE",
+        "sameAs": "https://github.com/Kypaku/ca2026",
+        "author": { "@type": "Person", "name": "Kypaku", "url": "https://github.com/Kypaku" },
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
@@ -69,8 +99,8 @@
         document.documentElement.classList.add(theme)
       })()
     </script>
-    <script type="module" crossorigin src="/pages/ca2026/assets/index-DGU0fz0H.js"></script>
-    <link rel="stylesheet" crossorigin href="/pages/ca2026/assets/index-enukv8ur.css">
+    <script type="module" crossorigin src="/pages/ca2026/assets/index-CeTn9ENi.js"></script>
+    <link rel="stylesheet" crossorigin href="/pages/ca2026/assets/index-WHZa545F.css">
   </head>
   <body>
     <!--
@@ -86,8 +116,9 @@
     <div id="app">
       <main class="app-shell">
         <div class="app-topbar">
-          <h1>Cellular Automaton Simulator</h1>
-          <div class="app-topbar-actions" inert>
+          <h1>CA2026 — Cellular Automaton Simulator</h1>
+          <div class="app-topbar-actions">
+            <a href="./examples.html">Rule examples</a>
             <span class="icon-btn" aria-hidden="true">
               <svg
                 class="static-icon-sun"
@@ -498,6 +529,7 @@
                 Source code:
                 <a href="https://github.com/Kypaku/ca2026" rel="noopener">github.com/Kypaku/ca2026</a>
               </p>
+              <p><a href="./CITATION.cff" download>Cite CA2026 (CITATION.cff)</a></p>
             </section>
 
             <noscript>

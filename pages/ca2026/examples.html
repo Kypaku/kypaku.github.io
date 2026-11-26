@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cellular automaton examples — Rule 30, Rule 90 and totalistic rule 1599 | CA2026</title>
+    <meta name="description" content="Compare three one-dimensional cellular automata grown from a single cell. Inspect their space-time diagrams and run each example with the same settings in CA2026.">
+    <link rel="canonical" href="https://kypaku.github.io/pages/ca2026/examples.html">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <style>
+      :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+      body { max-width: 72rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
+      a { text-underline-offset: .2em; }
+      h1, h2 { line-height: 1.18; text-wrap: balance; }
+      h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 2.5rem 0 .6rem; }
+      h2 { font-size: 1.35rem; margin: 1rem 0 0; }
+      header p { max-width: 68ch; margin: 0 0 2rem; }
+      .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2rem; }
+      section { display: flex; flex-direction: column; align-items: flex-start; }
+      section img { width: 100%; height: 12rem; background: #f4f7f8; object-fit: contain; image-rendering: pixelated; }
+      section p { margin: .65rem 0 1rem; }
+      section > a { margin-top: auto; font-weight: 600; }
+      footer { margin-top: 2.5rem; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Simulator"><a href="./">CA2026 simulator</a></nav>
+    <main>
+      <header>
+        <h1>Cellular automaton examples</h1>
+        <p>Read each diagram from top to bottom. The top row has one live cell.
+          Each row below shows what happens when every cell updates from its left neighbor,
+          its own state and its right neighbor. Open a rule to experiment with the starting row.</p>
+      </header>
+      <div class="examples">
+        <section id="rule-30">
+          <img src="examples/rule-30.png" width="401" height="200" alt="A blue wedge with a regular left edge and an irregular interior">
+          <h2><a href="#rule-30">Rule 30</a></h2>
+          <p>One live cell becomes three adjacent live cells on the next row.
+            Follow the center column down the diagram to see an irregular sequence
+            emerge from the same update rule at every step.
+            <a href="https://atlas.wolfram.com/01/01/30/">Rule 30 in the Wolfram Atlas</a>.</p>
+          <a href="./#v=1&amp;s=2&amp;m=local&amp;r=30&amp;n=3&amp;d=1&amp;init=single&amp;w=401&amp;h=200">Run rule 30</a>
+        </section>
+        <section id="rule-90">
+          <img src="examples/rule-90.png" width="401" height="200" alt="Nested empty triangles repeat inside a larger blue triangle">
+          <h2><a href="#rule-90">Rule 90</a></h2>
+          <p>A cell turns on when exactly one of its two neighbors is on.
+            The first update leaves a gap between two live cells. Gaps recur at larger
+            scales, tracing the Sierpiński triangle on the same 401-cell ring as rule 30.
+            After 128 updates, only cells 72 and 328 are on (counting from zero).
+            <a href="https://atlas.wolfram.com/01/01/90/">Rule 90 in the Wolfram Atlas</a>.</p>
+          <a href="./#v=1&amp;s=2&amp;m=local&amp;r=90&amp;n=3&amp;d=1&amp;init=single&amp;w=401&amp;h=200">Run rule 90</a>
+        </section>
+        <section id="rule-1599">
+          <img src="examples/rule-1599.png" width="300" height="200" alt="Blue and orange triangular clusters spread from one cell, with white gaps between them">
+          <h2><a href="#rule-1599">Totalistic rule 1599</a></h2>
+          <p>Cells take values 0, 1 or 2. Only the sum of the three inputs matters.
+            A single 1 gives three cells with sum 1, so all three turn to state 2 on
+            the next row. Continue the run to follow the pattern around a 300-cell ring.
+            <a href="https://atlas.wolfram.com/01/02/1599/">Code 1599 in the Wolfram Atlas</a>.</p>
+          <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1599&amp;n=3&amp;d=1&amp;init=single&amp;w=300&amp;h=200">Run rule 1599</a>
+        </section>
+      </div>
+    </main>
+    <footer><a href="./CITATION.cff" download>Cite CA2026 (CITATION.cff)</a></footer>
+  </body>
+</html>

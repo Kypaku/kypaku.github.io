@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Published at https://kypaku.github.io/pages/ca2026/sitemap.xml by `npm run release`.
+  It is announced in robots.txt at the root of the kypaku.github.io repo (a robots.txt
+  in this folder would not be read: crawlers only look at the site root).
+  Each entry is the canonical URL of a page.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://kypaku.github.io/pages/ca2026/</loc>
+  </url>
+  <url>
+    <loc>https://kypaku.github.io/pages/ca2026/examples.html</loc>
+  </url>
+</urlset>
