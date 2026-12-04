@@ -10,10 +10,10 @@ abstract: >-
 authors:
   - given-names: Andrey
     family-names: Kypaku
-version: 0.2.0
-date-released: "2026-11-09"
+version: 0.3.0
+date-released: "2026-12-04"
 license: MIT
-repository-code: "https://github.com/Kypaku/ca2026"
+repository-code: "https://github.com/Kypaku/cellular-automata-explorer"
 url: "https://kypaku.github.io/pages/ca2026/"
 keywords:
   - cellular automata
