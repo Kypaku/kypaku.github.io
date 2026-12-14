@@ -10,8 +10,8 @@ abstract: >-
 authors:
   - given-names: Andrey
     family-names: Kypaku
-version: 0.5.0
-date-released: "2026-12-13"
+version: 0.5.1
+date-released: "2026-12-14"
 license: MIT
 doi: 10.5281/zenodo.24893623
 repository-code: "https://github.com/Kypaku/cellular-automata-explorer"

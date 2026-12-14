@@ -48,7 +48,7 @@
     />
 
     <!--
-      Structured data. 0.5.0 is replaced with the version from package.json
+      Structured data. 0.5.1 is replaced with the version from package.json
       at build time (vite.config.ts); tests/seo.test.mjs checks that this block parses
       and agrees with the canonical URL, Open Graph tags and public/sitemap.xml.
     -->
@@ -61,7 +61,7 @@
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any (web browser)",
         "browserRequirements": "Requires JavaScript and HTML5 canvas",
-        "softwareVersion": "0.5.0",
+        "softwareVersion": "0.5.1",
         "inLanguage": "en",
         "description": "Interactive explorer for one-dimensional cellular automata with 2–36 states, totalistic, local and descendant rules, configurable neighborhoods and temporal depth, space-time diagram rendering, PNG export and batch rule search.",
         "featureList": [
@@ -99,8 +99,8 @@
         document.documentElement.classList.add(theme)
       })()
     </script>
-    <script type="module" crossorigin src="/pages/ca2026/assets/index-CyjexoNw.js"></script>
-    <link rel="stylesheet" crossorigin href="/pages/ca2026/assets/index-WHZa545F.css">
+    <script type="module" crossorigin src="/pages/ca2026/assets/index-Bc0F_fxA.js"></script>
+    <link rel="stylesheet" crossorigin href="/pages/ca2026/assets/index-DhKF8Crj.css">
   </head>
   <body>
 <!-- Yandex.Metrika counter -->
@@ -236,10 +236,20 @@
                     <div class="ca-cap">111-&gt;0</div>
                   </div>
                 </div>
+                <button type="button" class="ca-link-btn ca-probability-toggle">
+                  <span class="ca-panel-toggle-icon">▶</span>
+                  Probability cells
+                </button>
                 <div class="ca-json-rule">
                   <button type="button" class="ca-json-toggle">
                     <span class="ca-panel-toggle-icon">▶</span>
                     JSON rule
+                  </button>
+                </div>
+                <div class="ca-complex">
+                  <button type="button" class="ca-json-toggle">
+                    <span class="ca-panel-toggle-icon">▶</span>
+                    Complex conditions
                   </button>
                 </div>
               </div>
@@ -265,7 +275,7 @@
                 </div>
               </div>
 
-              <div class="ca-row">
+              <div class="ca-row ca-late">
                 <div class="ca-analysis">
                   <h3 class="ca-panel-title">View: convert field to patterns</h3>
                   <div class="ca-control ca-control--wide">
@@ -289,7 +299,7 @@
                 </div>
               </div>
 
-              <div class="ca-row">
+              <div class="ca-row ca-late">
                 <div class="ca-analysis">
                   <h3 class="ca-panel-title">Render: export a large image</h3>
                   <div class="ca-control ca-control--wide">
@@ -335,7 +345,7 @@
                 <button type="button" role="tab" class="ca-tab" aria-selected="false">
                   Tags &amp; analysis
                 </button>
-                <button type="button" class="ca-tab ca-layout-toggle">old layout</button>
+                <button type="button" role="tab" class="ca-tab" aria-selected="false">Famous rules</button>
               </div>
 
               <div class="ca-tab-panel ca-controls-tab" role="tabpanel">
