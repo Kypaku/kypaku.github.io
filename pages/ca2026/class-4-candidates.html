@@ -1,0 +1,404 @@
+<!doctype html>
+<!-- Written by scripts/class4-page.ts: edit that file, not this one. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Class 4 candidates among the 3-color totalistic cellular automata | CA2026</title>
+    <meta name="description" content="All 2,187 nearest-neighbor, 3-color totalistic cellular automata, narrowed down to 22 rules whose structures keep interacting for thousands of steps. Pictures, codes and a link to run each one.">
+    <link rel="canonical" href="https://kypaku.github.io/pages/ca2026/class-4-candidates.html">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://kypaku.github.io/pages/ca2026/class-4-candidates.html">
+    <meta property="og:title" content="Class 4 candidates among the 3-color totalistic cellular automata">
+    <meta property="og:description" content="All 2,187 nearest-neighbor, 3-color totalistic cellular automata, narrowed down to 22 rules whose structures keep interacting for thousands of steps. Pictures, codes and a link to run each one.">
+    <meta property="og:image" content="https://kypaku.github.io/pages/ca2026/class-4/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Space-time diagram of code 1599: tangles of triangles between narrow pulsing columns">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+      :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+      body { max-width: 74rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
+      a { text-underline-offset: .2em; }
+      nav a { margin-right: 1.2rem; }
+      h1, h2 { line-height: 1.18; text-wrap: balance; }
+      h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 1.5rem 0 .6rem; }
+      h1 span { white-space: nowrap; }
+      h2 { font-size: 1.35rem; margin: 0; }
+      header p, .notes p, .notes li { max-width: 68ch; }
+      header p { max-width: 90ch; margin: .6rem 0; }
+      .codes { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+      section { display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, 400px); gap: 1.25rem; padding: 2.25rem 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+      .rules { margin-top: 1.5rem; }
+      section p { margin: .6rem 0 1rem; }
+      figure { margin: 0; }
+      figure img { display: block; width: 100%; height: auto; background: #f4f7f8; image-rendering: pixelated; }
+      figcaption { font-size: .875rem; margin-top: .4rem; }
+      table { border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+      th, td { text-align: left; padding: .15rem .8rem .15rem 0; }
+      h2 span { scroll-margin-top: 2rem; }
+      h2 span:target { outline: 2px solid; outline-offset: 3px; }
+      .run { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-weight: 600; }
+      .notes { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); padding-top: 2rem; }
+      .notes h2 { margin: 2rem 0 .4rem; }
+      .notes h2:first-child { margin-top: 0; }
+      footer { margin-top: 2.5rem; }
+      @media (max-width: 74rem) {
+        section { grid-template-columns: repeat(2, minmax(0, 400px)); }
+        section > div { grid-column: 1 / -1; max-width: 68ch; }
+      }
+      @media (max-width: 40rem) { section { grid-template-columns: minmax(0, 400px); } }
+    </style>
+  </head>
+  <body>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114911882', 'ym');
+
+    ym(114911882, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114911882" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+    <nav aria-label="Site"><a href="./">CA2026 simulator</a><a href="./examples.html">Rule examples</a></nav>
+    <main>
+      <header>
+        <h1>Class 4 candidates among the <span>3-color</span> totalistic cellular automata</h1>
+        <p>Class 4 is Wolfram’s name for cellular automata that are neither orderly nor random: localized
+          structures appear, move and collide for a long time. There are 2,187 totalistic rules with three colors
+          and nearest neighbors. These are the 22 in which an automatic search found the
+          longest-lasting activity of this kind.</p>
+        <p>They include 10 pairs that become the same rule when colors 0 and 2 are swapped, so there are 12 different behaviors
+          below, the slowest to settle first. It is a shortlist, not a proof: whether a rule belongs to class 4 is
+          still judged by eye.</p>
+        <p class="codes">
+          <a href="#code-65">65</a>
+          <a href="#code-136">136</a>
+          <a href="#code-148">148</a>
+          <a href="#code-379">379</a>
+          <a href="#code-394">394</a>
+          <a href="#code-593">593</a>
+          <a href="#code-622">622</a>
+          <a href="#code-629">629</a>
+          <a href="#code-824">824</a>
+          <a href="#code-964">964</a>
+          <a href="#code-1070">1070</a>
+          <a href="#code-1153">1153</a>
+          <a href="#code-1222">1222</a>
+          <a href="#code-1273">1273</a>
+          <a href="#code-1391">1391</a>
+          <a href="#code-1394">1394</a>
+          <a href="#code-1599">1599</a>
+          <a href="#code-1635">1635</a>
+          <a href="#code-1659">1659</a>
+          <a href="#code-1815">1815</a>
+          <a href="#code-2007">2007</a>
+          <a href="#code-2043">2043</a>
+        </p>
+      </header>
+      <div class="rules">
+        <p>Time runs down. State 0 is white, 1 blue and 2 orange. Each pair of pictures is one run on a ring of
+          400 cells; only runs that had not settled by step 1,299 were picked. Where two codes
+          are named, the pictures and the description show the one under the pictures. Select a picture to open exactly that
+          run in the simulator.</p>
+        <section>
+          <div>
+            <h2>Codes <span id="code-1599">1599</span> and <span id="code-1635">1635</span></h2>
+            <p>Tangles of triangles grow and die back on an empty background and leave narrow pulsing
+              columns behind. A tangle that reaches a column can swallow it again. Code 1599 is also known for its growth
+              from a single cell, which settles only <a href="https://www.wolframscience.com/nks/p70--more-cellular-automata/">after 8,282 steps</a>.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">1599</th><td>2012020</td><td>10,051</td></tr>
+              <tr><th scope="row">1635</th><td>2020120</td><td>10,001</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1599&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0122010200000010220002220112210100200110211202201012211222202001022122112020112201021120201022022121112120112120201000011001221122201012201110021101201110011101002200010210011012212211021011211011101111220021020211020011121000212000011200222011111112012020211022100212222002010020010112112212011210110111201220020022011101102020110121102210020002002012022112222201021100120021020120122020220122121201&amp;w=400&amp;h=300">Run code 1599</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1635&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2100212022222212002220002110012122022112011020021210011000020221200100110202110021201102021200200101110102110102021222211221001100021210021112201121021112211121220022212012211210010011201211011211121111002201202011202211101222010222211022000211111110210202011200122010000220212202212110110010211012112111021002202200211121120202112101120012202220220210200110000021201122102201202102100202002100101021&amp;w=400&amp;h=300">Run code 1635</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1599&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0122010200000010220002220112210100200110211202201012211222202001022122112020112201021120201022022121112120112120201000011001221122201012201110021101201110011101002200010210011012212211021011211011101111220021020211020011121000212000011200222011111112012020211022100212222002010020010112112212011210110111201220020022011101102020110121102210020002002012022112222201021100120021020120122020220122121201&amp;w=400&amp;h=300"><img src="class-4/code-1599-start.png" width="400" height="300" alt="Space-time diagram of code 1599 from a random row"></a>
+            <figcaption>Code 1599, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1599&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1122011000102020200222020100220000111110000002022222222220201210000000000221220221220000000001221222120110110100222022200000100021001211000000001211121000000000011001100000002022202000000000000000000000000000000000000000000000000000000112110002022202000000000000020220200022022000001111020222202012100001010000121201022022000000020222020000111110000000000000000000000022122022200011111000221220220200&amp;w=400&amp;h=300"><img src="class-4/code-1599-step-1000.png" width="400" height="300" alt="The same run of code 1599 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 1599, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-2007">2007</span> and <span id="code-2043">2043</span></h2>
+            <p>Pairs of cells in state 1 never change on their own: they are the straight vertical lines.
+              Between them triangles branch, run into the lines and leave new ones in other places.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">2007</th><td>2202100</td><td>9,492</td></tr>
+              <tr><th scope="row">2043</th><td>2210200</td><td>9,816</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=2007&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2200002020121000201120000220022101011010111100010000121101010210120000202200110210121121220221222020112101112121011210212121022112121022200200211110212010120111100122102122202102222120200020200221010202201201020011102201010012010002202100200201121221201002210021201111102100111111222002212000000011220200220201111010122210012001220220202221110121122220112200211021101000102110100010211010121121211012&amp;w=400&amp;h=300">Run code 2007</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=2043&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0022220202101222021102222002200121211212111122212222101121212012102222020022112012101101002001000202110121110101211012010101200110101200022022011112010212102111122100120100020120000102022202022001212020021021202211120021212210212220020122022021101001021220012201021111120122111111000220010222222211002022002021111212100012210221002002020001112101100002110022011201121222120112122212011212101101011210&amp;w=400&amp;h=300">Run code 2043</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=2007&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2200002020121000201120000220022101011010111100010000121101010210120000202200110210121121220221222020112101112121011210212121022112121022200200211110212010120111100122102122202102222120200020200221010202201201020011102201010012010002202100200201121221201002210021201111102100111111222002212000000011220200220201111010122210012001220220202221110121122220112200211021101000102110100010211010121121211012&amp;w=400&amp;h=300"><img src="class-4/code-2007-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 2007 from a random row"></a>
+            <figcaption>Code 2007, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=2007&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0000000011000011000000000000000001100000000000110000000000001100000011000000000000110111011000000000000000000000000000000000000000222002200000002221221102120120200012100001100000000022000222012221111110000011010110000000001100000000000011000000000110102010110011010222010110000000000000012222221000000000000000000000121000000000000000000000000000001100001100000011000110000000011000110001100001100000&amp;w=400&amp;h=300"><img src="class-4/code-2007-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 2007 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 2007, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-379">379</span> and <span id="code-1391">1391</span></h2>
+            <p>Trails of short dashes run diagonally over a fine background that repeats every two steps,
+              and dense patches grow and shrink between them. The rule table differs from 136 and 622 only in the
+              output for sum 5.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">379</th><td>0112001</td><td>6,127</td></tr>
+              <tr><th scope="row">1391</th><td>1220112</td><td>5,934</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=379&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0010220211222002012100101200121210101212001111010211222011010211012110002122122122021101002221201212101101220110021122112202202022211210202121122112002021221010120010212110020211100121122202000122001002101000112002100000020210000201220102101111120021120012002000102110020221222212002020011020120220102022001011021021122202012211201220021211121021110020201011212110020200110101010110201222012010102221&amp;w=400&amp;h=300">Run code 379</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1391&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2212002011000220210122121022101012121010221111212011000211212011210112220100100100201121220001021010121121002112201100110020020200011012020101100110220201001212102212010112202011122101100020222100221220121222110220122222202012222021002120121111102201102210220222120112202001000010220202211202102002120200221211201201100020210011021002201011101201112202021211010112202022112121212112021000210212120001&amp;w=400&amp;h=300">Run code 1391</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=379&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0010220211222002012100101200121210101212001111010211222011010211012110002122122122021101002221201212101101220110021122112202202022211210202121122112002021221010120010212110020211100121122202000122001002101000112002100000020210000201220102101111120021120012002000102110020221222212002020011020120220102022001011021021122202012211201220021211121021110020201011212110020200110101010110201222012010102221&amp;w=400&amp;h=300"><img src="class-4/code-379-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 379 from a random row"></a>
+            <figcaption>Code 379, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=379&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0001100011000110001100001100001100011000110001100011000110001100011002222220011000110001100010001100011000110001100011000011000011000110001100011000011000011000110001100001100001100011000110001100001100001100011000110001100001100001100011000110001100011000100001100000000001000000000110000110000100000000010000000001100011000100011000110001100001100001100011000110001100001100222222001000110001100011&amp;w=400&amp;h=300"><img src="class-4/code-379-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 379 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 379, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Code <span id="code-622">622</span></h2>
+            <p>The same background as 136 and 379, since the three tables differ only in the output for
+              sum 5. Here early disorder also leaves a few winding threads, which are gone after some hundred steps.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">622</th><td>0212001</td><td>6,046</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=622&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1112101102200110020211222220121221100002101210221111101200122110121212122010012202110201211022100000211112120122100200021211212022012012201101002000010222220210100121021220101012011112220022121110022011102000222100001122221101102002012200100000111012122121201111002000202011010210110002201222122200001121212212102201102200001210211110221000010121221110010102211211200210110000000222122222110211210001&amp;w=400&amp;h=300">Run code 622</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=622&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1112101102200110020211222220121221100002101210221111101200122110121212122010012202110201211022100000211112120122100200021211212022012012201101002000010222220210100121021220101012011112220022121110022011102000222100001122221101102002012200100000111012122121201111002000202011010210110002201222122200001121212212102201102200001210211110221000010121221110010102211211200210110000000222122222110211210001&amp;w=400&amp;h=300"><img src="class-4/code-622-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 622 from a random row"></a>
+            <figcaption>Code 622, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=622&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1000110001110001100011000100011100011000110001100001000010000100000100101111101010111110110111111010101111110001111111000111111100001100001100001000011000110001100011002222200100011000110000110000110001100001000011110020011111000111000100011110101011111000111110000101000001100001000001000010000010000110022222200100011000011000011000110020010001111111100011000111000011000011100011000111100011000111&amp;w=400&amp;h=300"><img src="class-4/code-622-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 622 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 622, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-136">136</span> and <span id="code-1394">1394</span></h2>
+            <p>Patches of two different textures grow, shrink and send out diagonal trails over a background
+              that repeats every two steps. Compare it with 379 and 622.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">136</th><td>0012001</td><td>5,713</td></tr>
+              <tr><th scope="row">1394</th><td>1220122</td><td>6,188</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=136&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2010101100220022122110201111122101222122020010100200222112102001002202201110222000202212121211010021201100222100122121021002010111201101021111021121222000021221211010111222111101200001221000220212122022120010102122202202200022210201102222111000022101022110011111022221100201121221001200021200200122220010010021002010111210112021000101121011222022102021012021202202012000110011002112221011111110202010&amp;w=400&amp;h=300">Run code 136</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1394&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0212121122002200100112021111100121000100202212122022000110120221220020021112000222020010101011212201021122000122100101201220212111021121201111201101000222201001011212111000111121022221001222002010100200102212120100020020022200012021120000111222200121200112211111200001122021101001221022201022022100002212212201220212111012110201222121101211000200120201210201020020210222112211220110001211111112020212&amp;w=400&amp;h=300">Run code 1394</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=136&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2010101100220022122110201111122101222122020010100200222112102001002202201110222000202212121211010021201100222100122121021002010111201101021111021121222000021221211010111222111101200001221000220212122022120010102122202202200022210201102222111000022101022110011111022221100201121221001200021200200122220010010021002010111210112021000101121011222022102021012021202202012000110011002112221011111110202010&amp;w=400&amp;h=300"><img src="class-4/code-136-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 136 from a random row"></a>
+            <figcaption>Code 136, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=136&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0100001000010000100001000011000100001100011000110001100001100001100011000011000110001100011000100011000011000011000100011100001100011000110001100011000110001100001000011002001000100001100010000000020011100000000010000001000110022222200111111110022222001100011000110000110001100222220011002222000010001110001100011110001100011100010001110001100001000010001000010000100001100001100001000010000100001000&amp;w=400&amp;h=300"><img src="class-4/code-136-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 136 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 136, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-394">394</span> and <span id="code-824">824</span></h2>
+            <p>Dashes travel diagonally both ways over a background of vertical stripes. Where streams of
+              them meet, they form patches that last for hundreds of steps.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">394</th><td>0112121</td><td>5,710</td></tr>
+              <tr><th scope="row">824</th><td>1010112</td><td>5,805</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=394&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2001102112122221101121200122200112201001012120220122222011100111002200112220111010210102100211212102012221201110200002102221221021111121210102101010122020120111001120011021111022102221020121110222220001011211001022210001212022021202011202011122201110220100122211220001022000101221111111121000222022010012111010011210211002012102211122101001011101201200210011212212002022202021021022101102022221020220&amp;w=400&amp;h=300">Run code 394</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=824&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0221120110100001121101022100022110021221210102002100000211122111220022110002111212012120122011010120210001021112022220120001001201111101012120121212100202102111221102211201111200120001202101112000002221211011221200012221010200201020211020211100021112002122100011002221200222121001111111101222000200212210111212211012011220210120011100121221211121021022012211010010220200020201201200121120200001202002&amp;w=400&amp;h=300">Run code 824</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=394&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2001102112122221101121200122200112201001012120220122222011100111002200112220111010210102100211212102012221201110200002102221221021111121210102101010122020120111001120011021111022102221020121110222220001011211001022210001212022021202011202011122201110220100122211220001022000101221111111121000222022010012111010011210211002012102211122101001011101201200210011212212002022202021021022101102022221020220&amp;w=400&amp;h=300"><img src="class-4/code-394-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 394 from a random row"></a>
+            <figcaption>Code 394, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=394&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1111221111221111221111221111221111111111221112211121111111111221111221112211122111211112111122111221112211112211100011111100112110011211011211122121121222221212122222211122111121212122211000111111100011111110001111110001111110011111100011111110011111110001111111112111221111211112111111211121111121111221111221112211112211112111121112111112211112211112111111111121112211112211111111112111111111211111&amp;w=400&amp;h=300"><img src="class-4/code-394-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 394 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 394, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-1153">1153</span> and <span id="code-1273">1273</span></h2>
+            <p>Straight walls cut the row into compartments, each with a rhythm of its own. Regions of
+              irregular triangles knock walls down and put up new ones until everything falls into step.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">1153</th><td>1120201</td><td>3,356</td></tr>
+              <tr><th scope="row">1273</th><td>1202011</td><td>3,291</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1153&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0212202200202110221120220101020002012011102220000101101100120100112011100022001211121221011201102021102112101102222202222011001220120210000210121202221102202002122000211211112211212101002022120010020010111121211021002110102001222021220111212112212101011212020102120110111120022011200020120100111012022210020111122212002012101020100000110101021221222022211221011212111022101001020122221220010111200210&amp;w=400&amp;h=300">Run code 1153</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1273&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2010020022020112001102002121202220210211120002222121121122102122110211122200221011101001211021120201120110121120000020000211221002102012222012101020001120020220100222011011110011010121220200102212202212111101011201220112120221000201002111010110010121211010202120102112111102200211022202102122111210200012202111100010220210121202122222112121201001000200011001211010111200121221202100001002212111022012&amp;w=400&amp;h=300">Run code 1273</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1273&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2010020022020112001102002121202220210211120002222121121122102122110211122200221011101001211021120201120110121120000020000211221002102012222012101020001120020220100222011011110011010121220200102212202212111101011201220112120221000201002111010110010121211010202120102112111102200211022202102122111210200012202111100010220210121202122222112121201001000200011001211010111200121221202100001002212111022012&amp;w=400&amp;h=300"><img src="class-4/code-1273-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 1273 from a random row"></a>
+            <figcaption>Code 1273, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1273&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2120000212000020201000000111100001102220110000111000000000211000011110000110220110001022020110000021200002120000212000000212001022020111102022020000202222222220200002001100001102022222222011111111100201102022010001102022222222202002001111200000000011110002120010010021200000021200002002001022220100212001022020001110000000000111000200201020020111111102001111200000000002120001100021200002022222020000&amp;w=400&amp;h=300"><img src="class-4/code-1273-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 1273 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 1273, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-148">148</span> and <span id="code-1070">1070</span></h2>
+            <p>Away from the structures the whole row goes through the states 1, 2, 0 in step, which gives the
+              flat stripes. Tilted bands move through them in both directions. Some cross each other unharmed, others
+              break up into disorder.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">148</th><td>0012111</td><td>3,070</td></tr>
+              <tr><th scope="row">1070</th><td>1110122</td><td>3,330</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=148&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0120102202111000112000001022221101012100200102000122201100001002200200012111121002121022112210001020222220222120021102101122102110201201222222201021020220012010010201021101010212021101111221101102222210001000220001112211111200012200010221212112221021201212120102212001000212000222020202202011102100010001200101220112000201001101200111202102001110010220022221200211001112122102020002211010111202100020&amp;w=400&amp;h=300">Run code 148</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1070&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2102120020111222110222221200001121210122022120222100021122221220022022210111101220101200110012221202000002000102201120121100120112021021000000021201202002210212212021201121212010201121111001121120000012221222002221110011111022210022212001010110001201021010102120010221222010222000202020020211120122212221022121002110222021221121022111020120221112212002200001022011221110100120202220011212111020122202&amp;w=400&amp;h=300">Run code 1070</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=148&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0120102202111000112000001022221101012100200102000122201100001002200200012111121002121022112210001020222220222120021102101122102110201201222222201021020220012010010201021101010212021101111221101102222210001000220001112211111200012200010221212112221021201212120102212001000212000222020202202011102100010001200101220112000201001101200111202102001110010220022221200211001112122102020002211010111202100020&amp;w=400&amp;h=300"><img src="class-4/code-148-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 148 from a random row"></a>
+            <figcaption>Code 148, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=148&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1111111111111111111111111111111111111111111111111111111111111111111111111110000122222222222222222222222222222222222222222222222222222222222222222222222221111111000011222211111120000011221000001222222222222222222222222222222222222222222222222222222221101122221121111111000000000000000000000000000000000000000000000000000000000000000012222222222212111111111111111111112000000000000000000000002111111111&amp;w=400&amp;h=300"><img src="class-4/code-148-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 148 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 148, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-964">964</span> and <span id="code-1222">1222</span></h2>
+            <p>The background itself is made of slanted stripes. They form chevrons around structures
+              that stay in place, and thin signals run from one of these to another.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">964</th><td>1022201</td><td>2,791</td></tr>
+              <tr><th scope="row">1222</th><td>1200021</td><td>2,789</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=964&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2210010020221012012212012202001012220001001020001010212200220220222120211022120011100112212000222112101211022121120211121002001222111200002122001010020222000002221102110112020221111220200102110021002021011110210110010010201112012200000002012021220021111202202210122022021101020021020001121210222101110112210021201210200211120211020110221001111200121011000120212120011100112200210022010100112022202100&amp;w=400&amp;h=300">Run code 964</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1222&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0012212202001210210010210020221210002221221202221212010022002002000102011200102211122110010222000110121011200101102011101220221000111022220100221212202000222220001120112110202001111002022120112201220201211112012112212212021110210022222220210201002201111020020012100200201121202201202221101012000121112110012201021012022011102011202112001221111022101211222102010102211122110022012200212122110200020122&amp;w=400&amp;h=300">Run code 1222</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=964&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2210010020221012012212012202001012220001001020001010212200220220222120211022120011100112212000222112101211022121120211121002001222111200002122001010020222000002221102110112020221111220200102110021002021011110210110010010201112012200000002012021220021111202202210122022021101020021020001121210222101110112210021201210200211120211020110221001111200121011000120212120011100112200210022010100112022202100&amp;w=400&amp;h=300"><img src="class-4/code-964-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 964 from a random row"></a>
+            <figcaption>Code 964, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=964&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1111111111111111022222111122222011122222011122222011100011102201112221222111111220010022111022220111222122211100011111222222222222102222222222222210222222011111122212222222222222220100010222222222022211112222212222211112222202220222221110222222222222201000102222222111110222222222111022222111022222111022222222010001022222201222222201222222201222222220111111111111111111111111111111111111111111111111&amp;w=400&amp;h=300"><img src="class-4/code-964-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 964 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 964, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-1659">1659</span> and <span id="code-1815">1815</span></h2>
+            <p>Two kinds of survivors are left on an empty background: columns that pulse in place, and
+              thin structures that drift sideways until they hit something and start a new tangle.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">1659</th><td>2021110</td><td>2,358</td></tr>
+              <tr><th scope="row">1815</th><td>2111020</td><td>2,245</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1659&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2110221020021000101010222021221011122222200201120100001202022022112112021111102211021220020220120112201210101220001201020202002022022021020112200002121022102012201202111011021112212010221211100110122112210011012201120202100220212210222220210222220211102210110222112100211202021012012101200101221120000221110110220020220110102111220100000102012112000111201112022102201210111010000210202220111111220200&amp;w=400&amp;h=300">Run code 1659</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1815&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0112001202201222121212000201001211100000022021102122221020200200110110201111120011201002202002102110021012121002221021202020220200200201202110022220101200120210021020111211201110010212001011122112100110012211210021102020122002010012000002012000002011120012112000110122011020201210210121022121001102222001112112002202002112120111002122222120210110222111021110200120021012111212222012020002111111002022&amp;w=400&amp;h=300">Run code 1815</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1815&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0112001202201222121212000201001211100000022021102122221020200200110110201111120011201002202002102110021012121002221021202020220200200201202110022220101200120210021020111211201110010212001011122112100110012211210021102020122002010012000002012000002011120012112000110122011020201210210121022121001102222001112112002202002112120111002122222120210110222111021110200120021012111212222012020002111111002022&amp;w=400&amp;h=300"><img src="class-4/code-1815-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 1815 from a random row"></a>
+            <figcaption>Code 1815, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1815&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0000000000000000000000000000000000000000000000000000000000000122000221000000000000000000000000000000000000000201111111102000000000000000000000001011111101000000000000000000000000000000000000000001210022200121000000000000000000000000000000000021102002011200120220201111022001020000021112021121100112110100201100220201002022000001111010101111112111101010111110100000000000001111102220000000000000000000&amp;w=400&amp;h=300"><img src="class-4/code-1815-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 1815 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 1815, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Codes <span id="code-65">65</span> and <span id="code-593">593</span></h2>
+            <p>The row splits into blocks that blink every other step, with thin lines between them. Branches of
+              disorder wander through the blocks and redraw them until the last branch dies.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">65</th><td>0002102</td><td>1,909</td></tr>
+              <tr><th scope="row">593</th><td>0210222</td><td>1,943</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=65&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2222201120022102122012220221012100002021122112220002210012110211012211001022022220111011122020221000022221102210211001210001102021201210121002000002112002121012100122201200200201002011120222110122112120112122001002212212220021012012201022001121201220112112000100020012222201001210212120210210002220200211001202220212122212100121120101202010120011201222101011221220121212100221100221122020211001200212&amp;w=400&amp;h=300">Run code 65</a>
+              <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=593&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0000021102200120100210002001210122220201100110002220012210112011210011221200200002111211100202001222200001120012011221012221120201021012101220222220110220101210122100021022022021220211102000112100110102110100221220010010002201210210021200221101021002110110222122202210000021221012010102012012220002022011221020002010100010122101102121020212102211021000121211001002101010122001122001100202011221022010&amp;w=400&amp;h=300">Run code 593</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=65&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2222201120022102122012220221012100002021122112220002210012110211012211001022022220111011122020221000022221102210211001210001102021201210121002000002112002121012100122201200200201002011120222110122112120112122001002212212220021012012201022001121201220112112000100020012222201001210212120210210002220200211001202220212122212100121120101202010120011201222101011221220121212100221100221122020211001200212&amp;w=400&amp;h=300"><img src="class-4/code-65-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 65 from a random row"></a>
+            <figcaption>Code 65, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=65&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1211122222222222222211121112222120000000000002000002000000122222221000000112211000000021120000000000000112222222222211122222222222222222222222212000200000000000200021222120021221112120000002210210000121101112010211122212000000212111222120000020000021222222220012202000200000000000000002000212120000010220110220100000000000000000020000001010000001100201001211122212000002000101202122221200020002122211&amp;w=400&amp;h=300"><img src="class-4/code-65-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 65 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 65, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+        <section>
+          <div>
+            <h2>Code <span id="code-629">629</span></h2>
+            <p>Blinking blocks as in 65, but with ragged borders, and the disorder between them is made of
+              large mixed triangles.</p>
+            <table>
+              <tr><th scope="col">Code</th><th scope="col">Base 3</th><th scope="col">Average steps to settle</th></tr>
+              <tr><th scope="row">629</th><td>0212022</td><td>1,578</td></tr>
+            </table>
+            <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=629&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1120100211010100222220002211111100112010022020102201001010101112021112001021011010121202200012011210021211102000122221112200101202111212222201201222200010110121000022022002011222012211012021021001110202222111020010122202101100221011210012110020202011010000000200200201212010120111202011011111120201022010102121221222202012010101221001111200212012122211121112022122120220000112012212010210020221202220&amp;w=400&amp;h=300">Run code 629</a></p>
+          </div>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=629&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1120100211010100222220002211111100112010022020102201001010101112021112001021011010121202200012011210021211102000122221112200101202111212222201201222200010110121000022022002011222012211012021021001110202222111020010122202101100221011210012110020202011010000000200200201212010120111202011011111120201022010102121221222202012010101221001111200212012122211121112022122120220000112012212010210020221202220&amp;w=400&amp;h=300"><img src="class-4/code-629-start.png" width="400" height="300" loading="lazy" alt="Space-time diagram of code 629 from a random row"></a>
+            <figcaption>Code 629, steps 0 to 299</figcaption>
+          </figure>
+          <figure>
+            <a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=629&amp;n=3&amp;d=1&amp;init=custom&amp;seed=2222222000000000000000002222222222100000000022000222222222210000000000000011211111201111101100001221111112102222012112101000110222222222222010000000111021000222202010011101202022222222222222222220200020222222200010000001022222222222222222222222222222222220100000000000000000000000010222222222011100000001202121122222222222222222202002100000000000000000000001022222222222222222222222222222222222222222&amp;w=400&amp;h=300"><img src="class-4/code-629-step-1000.png" width="400" height="300" loading="lazy" alt="The same run of code 629 a thousand steps later, not settled yet"></a>
+            <figcaption>Code 629, steps 1,000 to 1,299</figcaption>
+          </figure>
+        </section>
+      </div>
+      <div class="notes">
+        <h2>How the rules were found</h2>
+        <p>First, a classifier looked at 160 steps of every rule from several random starts and called 176 of them complex.
+          That is too short to tell a rule that stays complex from one that is merely slow to settle. So each of the 176 was
+          run from many random starts until the whole row began to repeat, on rings of 10 to 400 cells.
+          How this time grows with the ring separates the kinds of behavior, as
+          <a href="https://arxiv.org/abs/2108.01573">Hudcová and Mikolov</a> showed for elementary rules.</p>
+        <p>The 22 rules on this page need more than 1,000 steps on average at 400 cells, and the time does not
+          shoot up with the size of the ring the way it does for chaotic rules. The table beside each picture gives that average.
+          Of the 88 distinct elementary rules, the same test picks only one: rule 110.</p>
+        <h2>Compared with Wolfram’s list</h2>
+        <p><cite>A New Kind of Science</cite> <a href="https://www.wolframscience.com/nks/notes-6-2--class-4-cellular-automaton-rules/">names 16 class 4 rules</a>
+          of this type as examples. Four of them are here: 1599, 1635, 1815 and 2007. The search left out the other twelve:</p>
+        <ul>
+          <li>357, 600, 1041, 1086, 1329 and 1662 were called complex, but settle after 200 to 630 steps on average.</li>
+          <li>2049 was called complex, but its time to settle grows as fast as in chaotic rules.</li>
+          <li>438, 792, 924, 1038 and 1572 did not pass the first test.</li>
+        </ul>
+        <p>So a rule that is missing here can still be class 4.</p>
+        <h2>Data and code</h2>
+        <p>The verdicts and measurements for all 2,187 rules are an open dataset:
+          <a href="https://doi.org/10.5281/zenodo.25056543">doi.org/10.5281/zenodo.25056543</a>.
+          The programs that made them are in the
+          <a href="https://github.com/kypaku/cellular-automata-explorer">source code of CA2026</a>.
+          If you know one of these rules from the literature, or think one does not belong here, please
+          <a href="https://github.com/kypaku/cellular-automata-explorer/issues">open an issue</a>.</p>
+      </div>
+    </main>
+    <footer><a href="./CITATION.cff" download>Cite CA2026 (CITATION.cff)</a></footer>
+  </body>
+</html>
