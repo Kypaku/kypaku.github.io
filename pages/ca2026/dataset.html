@@ -1,0 +1,312 @@
+<!doctype html>
+<!-- Written by scripts/dataset-page.ts: edit that file, not this one. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Which cellular automaton rules are complex, chaotic or have gliders | CA2026</title>
+    <meta name="description" content="Behavior classes and gliders of all 256 elementary, 2,187 three-color totalistic and 64 five-cell totalistic cellular automata. Select a number to see every rule behind it, with its picture and a link to run it.">
+    <link rel="canonical" href="https://kypaku.github.io/pages/ca2026/dataset.html">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://kypaku.github.io/pages/ca2026/dataset.html">
+    <meta property="og:title" content="Which cellular automaton rules are complex, chaotic or have gliders">
+    <meta property="og:description" content="Behavior classes and gliders of all 256 elementary, 2,187 three-color totalistic and 64 five-cell totalistic cellular automata. Select a number to see every rule behind it, with its picture and a link to run it.">
+    <meta property="og:image" content="https://kypaku.github.io/pages/ca2026/class-4/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Space-time diagram of code 1599: tangles of triangles between narrow pulsing columns">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+      :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; --line: color-mix(in srgb, currentColor 20%, transparent); }
+      body { max-width: 88rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
+      a { text-underline-offset: .2em; }
+      nav a { margin-right: 1.2rem; }
+      h1, h2 { line-height: 1.18; text-wrap: balance; }
+      h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 1.5rem 0 .6rem; }
+      h2 { font-size: 1.35rem; margin: 0 0 .4rem; }
+      p { max-width: 75ch; margin: .6rem 0; }
+      .browser { display: grid; grid-template-columns: 27rem minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; margin-top: 1.5rem; }
+      .counts { position: sticky; top: 1rem; }
+      table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+      th, td { border-bottom: 1px solid var(--line); padding: .35rem .5rem; text-align: right; font-weight: 400; }
+      th:first-child { text-align: left; padding-left: 0; }
+      thead th { font-size: .8125rem; line-height: 1.3; vertical-align: bottom; }
+      td:has(a) { padding: 0; }
+      td a { display: block; padding: .35rem .5rem; }
+      td a:hover, .filters a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+      [aria-current] { background: color-mix(in srgb, currentColor 18%, transparent); font-weight: 700; }
+      .gliders > * { border-top: 2px solid var(--line); }
+      tfoot { font-size: .875rem; }
+      tfoot > tr > * { border: 0; }
+      #results { min-height: 100vh; scroll-margin-top: 1rem; }
+      .filters { display: flex; flex-wrap: wrap; gap: .4rem; max-width: none; }
+      .filters a { border: 1px solid var(--line); border-radius: .3rem; padding: .15rem .6rem; text-decoration: none; }
+      .hint { font-size: .875rem; }
+      .tiles { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, 201px); gap: 1.25rem 1rem; }
+      .tiles canvas { display: block; width: 100%; aspect-ratio: 201 / 160; background: #f4f7f8; margin-bottom: .25rem; }
+      .tiles li { font-size: .875rem; line-height: 1.4; }
+      .tiles a { display: block; }
+      .notes { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.5rem; }
+      @media (max-width: 62rem) {
+        .browser { grid-template-columns: minmax(0, 1fr); }
+        .counts { position: static; max-width: 32rem; }
+      }
+      @media (max-width: 30rem) {
+        .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+        th, td, td a { padding-left: .25rem; padding-right: .25rem; }
+        thead th { font-size: .75rem; }
+      }
+    </style>
+  </head>
+  <body>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114911882', 'ym');
+
+    ym(114911882, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114911882" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+    <nav aria-label="Site"><a href="./">CA2026 simulator</a><a href="./examples.html">Rule examples</a><a href="./class-4-candidates.html">Class 4 candidates</a></nav>
+    <main>
+      <header>
+        <h1>Which cellular automaton rules are complex, chaotic or have gliders</h1>
+        <p>A program ran every rule of three families of one-dimensional cellular automata, sorted it by what it does and
+          looked for gliders. Select a number to see all the rules behind it.</p>
+      </header>
+      <div class="browser">
+        <div class="counts">
+          <table>
+            <thead><tr><th scope="col">Behavior</th><th scope="col">Elementary, random start</th><th scope="col">Elementary, single cell</th><th scope="col">3-color totalistic</th><th scope="col">2-color totalistic, 5 cells</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Dead</th><td><a href="#elementary/dead">24</a></td><td><a href="#elementary-single/dead">44</a></td><td><a href="#3-color/dead">227</a></td><td><a href="#2-color-5-cell/dead">14</a></td></tr>
+            <tr><th scope="row">Fixed</th><td><a href="#elementary/fixed">43</a></td><td><a href="#elementary-single/fixed">23</a></td><td><a href="#3-color/fixed">229</a></td><td><a href="#2-color-5-cell/fixed">8</a></td></tr>
+            <tr><th scope="row">Periodic</th><td><a href="#elementary/periodic">82</a></td><td><a href="#elementary-single/periodic">50</a></td><td><a href="#3-color/periodic">504</a></td><td><a href="#2-color-5-cell/periodic">8</a></td></tr>
+            <tr><th scope="row">Stable</th><td><a href="#elementary/stable">63</a></td><td><a href="#elementary-single/stable">64</a></td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Chaotic</th><td><a href="#elementary/chaotic">29</a></td><td><a href="#elementary-single/chaotic">44</a></td><td><a href="#3-color/chaotic">1,051</a></td><td><a href="#2-color-5-cell/chaotic">28</a></td></tr>
+            <tr><th scope="row">Complex</th><td><a href="#elementary/complex">15</a></td><td><a href="#elementary-single/complex">16</a></td><td><a href="#3-color/complex">176</a></td><td><a href="#2-color-5-cell/complex">6</a></td></tr>
+            <tr><th scope="row">Undefined</th><td>0</td><td><a href="#elementary-single/undefined">15</a></td><td>0</td><td>0</td></tr>
+            <tr class="gliders"><th scope="row">Gliders</th><td><a href="#elementary/gliders">25</a></td><td><a href="#elementary-single/gliders">150</a></td><td><a href="#3-color/gliders">137</a></td><td><a href="#2-color-5-cell/gliders">2</a></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Rules in all</th><td>256</td><td>256</td><td>2,187</td><td>64</td></tr></tfoot>
+          </table>
+        </div>
+        <section id="results" aria-label="Rules behind the selected number">
+          <noscript><p>The lists of rules need JavaScript. The same verdicts are in the CSV files of the
+            <a href="https://doi.org/10.5281/zenodo.25056543">dataset</a>.</p></noscript>
+        </section>
+      </div>
+      <div class="notes">
+        <h2>Data and limits</h2>
+        <p>These are the verdicts of the open dataset
+          <a href="https://doi.org/10.5281/zenodo.25056543">doi.org/10.5281/zenodo.25056543</a>, version 0.6.1. They come
+          from fixed tests with fixed thresholds, so take them as a way to find candidates, not as proof. The
+          <a href="https://github.com/kypaku/cellular-automata-explorer/tree/master/data/rule-verdicts#readme">description of the dataset</a>
+          gives the method and the known errors.</p>
+        <p>If a rule is in the wrong place, please
+          <a href="https://github.com/kypaku/cellular-automata-explorer/issues">open an issue</a>.</p>
+      </div>
+    </main>
+    <footer><p><a href="./CITATION.cff" download>Cite CA2026 (CITATION.cff)</a></p></footer>
+    <script type="application/json" id="data">{"columns":{"elementary":{"name":"Elementary rules, random start","init":"random","states":2,"cells":3,"local":true,"classes":"DPSPFPPPDPSPFFSPSPCPPPCPSPPPPPCPDPSPFPPPDXSPFCSPSPPPPPXPSSSPCPXPDPSXFFPPFPSCFFFFSPPPPPCPSCCPFFPPDXSSFCCPFCXXPPXPSSSPSPPPCXCPXPCPDCSXFPPCDXSSFFSSSXCXPCCCSCPPPPPPDCSSFCPPDCSSFSSSSSPPPPCCSSSSSSSSDXSCFFPPFPFFFFFFSSPPSPPPFFFFFFFFDCSSFSSSFFDDFFDDSSSSSSSSDDDDDDDD","gliders":{"14":[0,20,138],"25":[0,20,158],"54":[0,243,18],"57":[0,101,7],"61":[0,20,121],"62":[0,20,36],"67":[0,20,146],"84":[0,20,145],"99":[0,20,87],"103":[0,20,43],"110":[0,271,119],"113":[0,20,170],"118":[0,20,110],"124":[0,376,128],"125":[1,27,148],"131":[0,58,27],"137":[0,308,168],"143":[0,20,36],"145":[0,20,68],"147":[0,272,162],"184":[0,95,52],"193":[0,301,196],"212":[0,20,21],"213":[1,20,56],"226":[0,20,104]}},"elementary-single":{"name":"Elementary rules, single-cell start","init":"single","states":2,"cells":3,"local":true,"classes":"DPSPFPXDDPSPFCSPSPCDXDCDSPCPUPCDDPSPFPXPDPSPFCSPSPPPXPCDSCSPXPCDDPSPFCUPDCSCFFUCSPCPSPCDSCCPUCPDDPSCFCXPDCSPFPCPSPSPSPCDSPCPCPCDDCSPFPXCDCSSFUSSSPCCXCCDSXCXUUPDDCSSFCXCDXSSFSSSSSPPXCCDSSSSCSSDDCSXFUUUDPSFFFUFSSCXSSPDSFUFUFDDDXSSFSCSDDSDFDUDSSSSSSSDSDCDUDDD","gliders":{"2":[0,20,80],"3":[0,20,109],"6":[0,20,81],"9":[0,20,117],"10":[0,20,80],"11":[0,20,118],"13":[0,20,120],"14":[0,20,81],"15":[0,20,119],"16":[0,20,119],"17":[0,20,90],"20":[0,20,119],"24":[0,20,119],"25":[0,20,107],"27":[0,20,109],"28":[0,20,119],"34":[0,20,80],"35":[0,20,109],"38":[0,20,81],"39":[0,20,109],"41":[0,20,118],"42":[0,20,80],"43":[0,20,118],"46":[0,20,81],"47":[0,20,118],"48":[0,20,119],"49":[0,20,90],"50":[0,20,120],"52":[0,20,119],"53":[0,20,90],"54":[0,105,3],"56":[0,20,119],"57":[0,299,99],"58":[0,99,200],"59":[0,20,109],"61":[0,20,93],"62":[0,99,200],"65":[0,20,83],"66":[0,20,80],"67":[0,20,92],"69":[0,20,80],"70":[0,20,80],"74":[0,20,80],"77":[0,20,120],"78":[0,20,80],"79":[0,20,120],"80":[0,20,119],"81":[0,20,81],"83":[0,20,90],"84":[0,20,119],"85":[0,20,81],"88":[0,20,119],"92":[0,20,120],"93":[0,20,80],"94":[0,20,119],"97":[0,20,82],"98":[0,20,80],"99":[0,299,101],"103":[0,20,107],"106":[0,20,80],"109":[0,20,118],"110":[0,258,109],"111":[0,20,116],"112":[0,20,119],"113":[0,20,81],"114":[0,99,200],"115":[0,20,91],"116":[0,20,119],"117":[0,20,81],"118":[0,99,0],"120":[0,20,119],"122":[0,20,120],"124":[0,258,90],"125":[0,20,84],"130":[0,20,80],"131":[0,20,81],"133":[0,20,119],"134":[0,20,81],"137":[0,257,110],"138":[0,20,80],"139":[0,20,82],"141":[0,20,81],"142":[0,20,81],"143":[0,20,83],"144":[0,20,119],"145":[0,20,118],"147":[0,106,3],"148":[0,20,119],"152":[0,20,119],"155":[0,20,81],"156":[0,20,119],"157":[0,20,80],"158":[0,99,1],"162":[0,20,80],"163":[0,99,1],"166":[0,20,81],"169":[0,257,69],"170":[0,20,80],"171":[0,20,82],"173":[0,20,80],"174":[0,20,81],"175":[0,20,82],"176":[0,20,119],"177":[0,99,199],"178":[0,20,120],"179":[0,20,119],"180":[0,20,119],"184":[0,20,119],"185":[0,20,81],"186":[0,99,200],"187":[0,20,81],"188":[0,20,118],"189":[0,20,80],"190":[0,99,200],"193":[0,257,89],"194":[0,20,80],"197":[0,20,119],"198":[0,20,80],"199":[0,20,120],"202":[0,20,80],"206":[0,20,80],"208":[0,20,119],"209":[0,20,118],"211":[0,20,119],"212":[0,20,119],"213":[0,20,117],"214":[0,99,199],"216":[0,20,119],"218":[0,129,28],"220":[0,20,120],"222":[0,20,120],"225":[0,257,130],"226":[0,20,80],"227":[0,20,118],"229":[0,20,119],"230":[0,20,81],"231":[0,20,119],"234":[0,20,80],"238":[0,20,80],"240":[0,20,119],"241":[0,20,118],"242":[0,99,200],"243":[0,20,118],"244":[0,20,119],"245":[0,20,117],"246":[0,99,200],"248":[0,20,119],"250":[0,103,2],"252":[0,20,120],"254":[0,20,120]}},"3-color":{"name":"3-color totalistic rules","init":"random","states":3,"cells":3,"local":false,"classes":"DPPCPPDPPFCXCPPCPPCPPCPPCPPDCPCCXDXPFFFDDPDXPCCPCCPCPPDXPXXPDXPCPXCPPXPXCXPCXPCPPDPCCPPDCPFCCCPCCCPCCXCPXCPXDCCCCCDCXFFFDDDPPPPPPDDPCCPDXCCCCDCPCCCCXCCCPXXCCCPCPPFPCXPCFCCFCCCPPCPPCXPCPPCPPFCCCCCFCCPCCCCXCCXCPPCPPCPPFCCFCCFCCCXPXXPCXPCPPCPPCPPDPPCPCDCPFCCCPPCPPCXPCPXCXPDCPCCCDCPFFFDDPPDPCCPCCCCCPDXPCPXPXPDCCCPCCCXCXPCXXCXPDPCCPCDXPFCCCPCCCCCCCCCCCCPDCCCCCXCXFFFDDDDDDPPPPPPPPPPXCCCCPCPCCCCXCCXCCXCCPPPPPFPCCPCFCCFCCCPCCCCCCPCCXCCPFCCCCCCCCPPPCCCCCCCCCCCCCCXFCCXCCFCCCCCCXCCPPCCPCXCCPPDPPCPPDXPFCCCPCCPCCPPCPPCPPDCPCCCDCPFFFDDPPCPCCPCCPCCPDPPXXPDXPFCCCXCCCXCCPCCPCCPDPCCPCDCPFCCCPCCCCCCCCCCCCXFCCCCPXCCFFFFFFFFFFFFFFFFFFPXCCCCDCXCCCCCCCCCCCCCCCCCXFPCXPCFCCPCCCPCCCCCCPCCPCCPFCCCCCXCCPCCCCCCCCCCPCCPCCPFCCFCCFCCCPCCPCCPCCXPCXPCDPDPDCPPPXPFCCCPPCPPCPCCPXCPPDCCCCCPCPFFFDDPDCCCCCCCCCPPDCCXCCPCPPCCCXCCCPPPPPXXPPPDPPCPPDPXFCCCPXCCCCCCCXCCCPDCCCCCPCCFFFDDDPPPPXCPDDXCXDCCCCCPXPCCCCCCCCCPPPPPPPPPFPCCPCFCCFCCCPCCXCCCXCCXCCXFCCCCCFCCPCCCCCCCCCCCCCCCCXPCCXCCPCCCCCCPXCPCXXXXXCXPPDPDCPXPXPFCCCPPCPXCCCCPXCXPDCCCCCPCPFFFDDPDDDCCCCCCCCCDCCCCCPCPPCCCCCXPPPPPPPPPPPDPPCPXDPXFCCCPXCCXCCXCXPCXPDCCCCCXCCFFFDDDDDDDDDDDDDDDPCPPPPPPPPPPPPPPPPPPPPPPPPPFPCCPCPCCFCCCPCCCCCXPCCPCCXFCCCCCCCCXCCCCCCCCCCCCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPPPDPXCPCPXPFCCCPXCPXCPCCPXCPXDCCCCCPCPFFFDDPPXPCCCCCCCCCDCCXXCPCPPCCCCCCCCPPPCCXPPPDPPCPCDCXFCCCPCCCCCCCCCCCCPFCCCCPXCCFFFFFFFFFFFFFFFFFFPCCCCCCCCCCCCCCCCCCCCCCCCCCFPCXPCFCCPCCCCXCCXCCPCCXCCXXXXCCCCCCXCCCCCCCCCCCCCCCCCPPPPPPPPPPPPPPPPPPPPPPPPPPPDPCCPCDXCFCCCPPCPCCPCCPCCPCDCCCCCDCCFFFDDPDCCCCCCCCCCCDCCXCCDCCXCCCCCCCCCCCCCCCCCDPCCPCDCCFCCCPCCCCCCCCXCCCXDCCCCCPCCFFFDDDPPPPPPPDPDDDDCCCCCXCCCCCCCCCCCCCCCCCCCCFPFXPFFPFFCPXPPXPDDPDPPPDPDFCXCCCPFFPXXXXXXPDDPDDPDDPDFFFFPFFFFDDDDDDDDDDPDDPDDPDDPCCPCDXCFCCCPCCPCCCCCPCCPCDCCCCCDCCFFFDDPPPDCCCCCCCCCFCCCCCPCCFCCCCCCCCCCCCCCCCCDPCCPCDCXFCCCPCCCCCCCCCCCCCDCCCCCXCCFFFDDDDDDDDDDDDDDDPCCCCCXCCCCCCCCCCCCCCCCCCCCFPFXPXFXFFCCCPCCCCXXXXCCXCXFCCCCCCCCCCCCCCCCCCCCCCCCCCPXXXCCXXXCCCCCCCCCCCCCCCCCCDPCCPCDXCFCCCPCCPXCPCCXCCPCDCCCCCDCCFFFDDPPPPCCCCCCCCCDCCXCCDCCXCCCCCCCCCCCCCCCCCDPCCPCDCCFCCCPCCCCXPFFPDXPCFXPCXPPFPFFFFFFFFFFFFFFFFFFPPPFFFFFFFFFFFFFFFFFFFFFFFFFPFPPFFPFPPPXPPDDDDDDFDDDDDFPFFFFFFFFFFDDDDDDDDDDDDDDDFFFFFFFFFDDDDDDDDDDDDDDDDDD","gliders":{"7":[1,20,87],"11":[0,20,162],"32":[0,20,3],"55":[0,44,118],"58":[0,24,169],"61":[0,20,96],"71":[0,20,198],"73":[0,20,105],"76":[0,147,195],"79":[0,65,119],"86":[0,20,123],"101":[0,130,101],"104":[0,204,126],"107":[0,20,117],"116":[0,20,199],"136":[0,338,12],"148":[0,192,0],"153":[0,238,145],"154":[0,82,109],"157":[0,271,47],"206":[1,28,100],"226":[0,39,18],"228":[0,473,112],"229":[0,248,54],"231":[0,240,193],"232":[0,121,129],"250":[0,555,138],"259":[2,26,18],"298":[0,20,6],"301":[0,20,42],"304":[0,20,146],"314":[0,198,6],"316":[0,20,103],"319":[0,63,133],"320":[0,27,29],"322":[0,48,19],"379":[0,270,192],"391":[0,20,23],"394":[0,503,35],"397":[0,131,103],"458":[0,20,7],"472":[0,20,168],"476":[0,20,124],"481":[0,20,57],"493":[0,267,193],"505":[0,20,172],"508":[0,20,5],"511":[0,20,27],"541":[0,20,123],"543":[0,20,29],"544":[0,61,56],"547":[0,20,42],"553":[0,30,21],"557":[0,176,46],"622":[0,452,185],"647":[0,20,25],"681":[0,20,142],"721":[0,20,119],"724":[1,20,107],"736":[0,20,46],"752":[0,20,160],"755":[0,81,181],"801":[1,20,49],"802":[0,20,58],"803":[0,20,74],"804":[0,20,18],"805":[0,112,185],"818":[0,20,35],"824":[0,163,188],"911":[0,20,150],"914":[0,73,70],"917":[0,20,136],"963":[0,119,172],"964":[0,338,174],"965":[0,45,60],"966":[0,20,61],"967":[0,140,169],"969":[0,190,173],"970":[0,20,147],"971":[0,20,25],"974":[0,20,41],"977":[0,20,149],"979":[0,20,93],"989":[0,83,144],"995":[0,38,21],"997":[0,351,38],"998":[0,161,95],"1044":[0,102,139],"1045":[1,23,157],"1046":[0,20,24],"1058":[0,20,86],"1061":[0,45,93],"1067":[0,20,134],"1070":[0,51,75],"1073":[0,20,150],"1113":[0,20,60],"1154":[0,25,181],"1157":[0,20,102],"1160":[0,22,60],"1217":[0,20,164],"1222":[0,224,190],"1229":[0,32,142],"1232":[0,153,36],"1234":[0,38,197],"1237":[2,20,43],"1238":[0,20,101],"1240":[0,20,39],"1241":[0,33,102],"1272":[0,307,140],"1287":[0,40,199],"1288":[0,20,82],"1289":[0,20,45],"1304":[0,195,166],"1388":[0,321,122],"1391":[0,282,175],"1394":[0,408,110],"1397":[0,20,139],"1400":[0,20,70],"1403":[0,20,88],"1465":[0,20,191],"1521":[1,135,12],"1547":[0,149,120],"1659":[0,396,118],"1665":[0,20,125],"1708":[0,20,133],"1726":[0,231,49],"1790":[0,276,8],"1815":[0,239,126],"1881":[1,20,55],"1882":[0,450,152],"1951":[0,430,56],"1961":[0,540,65],"1963":[1,78,157],"1966":[0,241,115],"1969":[0,20,195],"2049":[0,284,23],"2050":[0,32,193]},"groups":"...........s....................s.s........t...........s.ts..s...l...u.s.s..s........................t..s..s........s...................l...........l....ts..........t...............s.....................s..s...................s.ts..s.............................t...u.s.............................s...s.s.........s.s..su.s........s.........................s.s...................l...........s..l..u..............................s.............................s...t.........s........s...........u.................................................ts..s.....s...t...................................l......s.....................l......l.................s...t.............................t.......................................s..s...........s...............s.................................t.........t........ts...........s.....l.......s.......................s....t.t.......s...................................s...s..s..s..........................s...t..........s...tluss.s.......s.s.........t.....s.t...........................................s................s..s.....s..l..s.t..t.......s..................................................................l......s.........t..............................................s....l......u..s.....s..s................s.............tl..................t...........s........................s..................................................t..........l..l.....s..ssut......t...................................................s.................................................t.....t.......................................s...u.................................l.......................u........u..l.............t.......sslsss.............................................s.................................................................................t........................l..........................u.......................t.t.t..........tttt..t.t............................ttt..utt.........................t.........t....s..................................t.....l...................................l.....t...t..t.............................................................u...................................................................."},"2-color-5-cell":{"name":"2-color totalistic rules with 5 cells","init":"random","states":2,"cells":5,"local":false,"classes":"DPXPDXCPFCCPCPCPDCCPDCCXFCCCCXCPDXCCDCCCFCCCCCCXDCCCFDDDFFFFDDDD","gliders":{"11":[0,68,146],"52":[0,20,111]}}},"about":{"Dead":"The whole row ends up in one color.","Fixed":"The row stops changing.","Periodic":"The row repeats after some steps, possibly shifted sideways, or splits into parts that each repeat.","Stable":"The row does not repeat within the test, but the number of cells of each color no longer changes.","Chaotic":"Irregular activity fills nearly the whole row.","Complex":"Activity goes on, but stays localized or sparse. Besides true class 4 candidates this holds rules that are only slow to settle and chaos shut in between walls.","Undefined":"Activity goes on, and none of the other descriptions fits.","Gliders":"A narrow structure, or the wall between two different areas, moves sideways for at least 20 steps and at least as far as it is wide. It had to show up in 3 of at most 5 random starts.","GlidersSingle":"A narrow structure moves sideways for at least 20 steps and at least as far as it is wide. From a single cell, one moving line or the edge of a growing pattern is enough.","long":"These take more than 1,000 steps on average to start repeating, and are the candidates for class 4. \u003ca href=\"./class-4-candidates.html\">See them in detail\u003c/a>.","short":"These settle within 1,000 steps on average on a ring of 400 cells. The class test, which stops after 160, saw them before that.","steep":"The time to settle shoots up with the size of the ring, as it does for chaotic rules.","unresolved":"Too many runs did not settle within a million steps to tell which group these belong to.","random":{"class":"Each picture shows the first random start of the test, 201 cells wide, steps 0 to 159. The class is a vote over several starts, so one picture can look different from its class. Time runs down. Select a picture to run it in the simulator.","gliders":"Each picture shows 160 steps of a random start on 201 cells, and the red ring marks where a glider begins. Time runs down. Select a picture to run it in the simulator."},"single":{"class":"Each picture shows steps 0 to 159 on a ring of 201 cells. Time runs down. Select a picture to run it in the simulator.","gliders":"Each picture shows 160 steps on a ring of 201 cells, and the red ring marks where a glider begins. Time runs down. Select a picture to run it in the simulator."}},"colors":["#f4f7f8","#7ba9c0","#ca9077"]}</script>
+    <script type="module">
+// The script of public/dataset.html. scripts/dataset-page.ts puts it into the page as it is, and
+// tests/dataset-page.test.mjs imports the functions without a document. The page data (#data) holds
+// one letter per rule for the class, and the place of a glider for the rules that have some, see
+// dataset-page.ts.
+
+export const CLASSES = { D: 'Dead', F: 'Fixed', P: 'Periodic', S: 'Stable', C: 'Chaotic', X: 'Complex', U: 'Undefined' }
+export const GROUPS = { l: 'long', s: 'short', t: 'steep', u: 'unresolved' }
+export const WIDTH = 201
+export const HEIGHT = 160
+/** Rows of a run of the glider test, and how many of them a picture shows above its glider. */
+export const GLIDERS_ROWS = 600
+export const ABOVE = 20
+
+const className = (column, code) => CLASSES[column.classes[code]]
+/** `gliders` holds [start, row, cell] of a glider by the code of the rule. */
+const hasGliders = (column, code) => Object.hasOwn(column.gliders, code)
+const groupName = (column, code) => GROUPS[column.groups?.[code]]
+
+/** Codes behind one number of the table: `row` is a class or `Gliders`, `filter` one of `filters()`. */
+export function select(column, row, filter) {
+  const out = []
+  for (let code = 0; code < column.classes.length; code++) {
+    const glider = hasGliders(column, code)
+    if (row === 'Gliders' ? !glider : className(column, code) !== row) continue
+    if (filter && !(filter === 'gliders' ? glider : filter === groupName(column, code) || filter === className(column, code))) continue
+    out.push(code)
+  }
+  return out
+}
+
+/** What the rules of one number can be narrowed down to, with the counts. */
+export function filters(column, row) {
+  const names = row === 'Gliders' ? Object.values(CLASSES) : row === 'Complex' ? [...Object.values(GROUPS), 'gliders'] : ['gliders']
+  return names.map((name) => ({ name, count: select(column, row, name).length })).filter((f) => f.count)
+}
+
+/** `#3-color/complex/long` -> { key, row, filter }; null when there is no such number in the table. */
+export function parseHash(columns, hash) {
+  const [key, rowId, filterId] = hash.replace(/^#/, '').split('/')
+  const column = Object.hasOwn(columns, key) ? columns[key] : null
+  const row = [...Object.values(CLASSES), 'Gliders'].find((r) => r.toLowerCase() === rowId)
+  if (!column || !row || !select(column, row).length) return null
+  const filter = filters(column, row).find((f) => f.name.toLowerCase() === filterId)
+  return { key, row, filter: filter ? filter.name : '' }
+}
+
+function random(seed) {
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+/**
+ * The rows that the class test looked at in its first start or, with `gliders`, the part of a run of the
+ * glider test where a glider begins, `mark` being its place there. The same generator and seed as
+ * src/utils/analysis (evolve.ts, shared.ts), so the same cells.
+ */
+export function picture(column, code, gliders) {
+  const [start, row0, cell] = gliders ? column.gliders[code] : [0, 0, 0]
+  const from = Math.max(0, Math.min(row0 - ABOVE, GLIDERS_ROWS - HEIGHT))
+  const { states, cells, local, init } = column
+  let row = new Uint8Array(WIDTH)
+  if (init === 'single') row[WIDTH >> 1] = 1
+  else {
+    let seed = code
+    if (local) {
+      seed = 2166136261
+      for (let i = 0; i < 8; i++) seed = Math.imul(seed ^ (48 + ((code >> i) & 1)), 16777619)
+      seed >>>= 0
+    }
+    const rand = random(Math.imul(seed + 1, 2654435761) + Math.imul(start, 0x9e3779b9))
+    row = row.map(() => Math.floor(rand() * states))
+  }
+  const output = Array.from({ length: local ? 8 : cells * (states - 1) + 1 }, (_, i) => Math.floor(code / states ** i) % states)
+  const radius = cells >> 1
+  const rows = []
+  for (let y = 0; ; y++) {
+    if (y >= from) rows.push(row)
+    if (rows.length === HEIGHT) return { from, rows, mark: gliders ? { x: cell, y: row0 - from } : null }
+    const next = new Uint8Array(WIDTH)
+    for (let x = 0; x < WIDTH; x++) {
+      let index = 0
+      for (let d = -radius; d <= radius; d++) index = index * (local ? 2 : 1) + row[(x + d + WIDTH) % WIDTH]
+      next[x] = output[index]
+    }
+    row = next
+  }
+}
+
+/** The simulator with this rule; with the first row of a picture it goes on from that row. */
+export function link({ states, cells, local, init }, code, seed) {
+  const start = seed ? `custom&seed=${seed.join('')}&w=${WIDTH}&h=300` : init
+  return `./#v=1&s=${states}&m=${local ? 'local' : 'totalistic'}&r=${code}&n=${cells}&d=1&init=${start}`
+}
+
+function start() {
+  const { columns, about, colors } = JSON.parse(document.getElementById('data').textContent)
+  const palette = colors.map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)))
+  const results = document.getElementById('results')
+  const el = (tag, props, ...children) => {
+    const node = Object.assign(document.createElement(tag), props)
+    node.append(...children)
+    return node
+  }
+
+  function draw(canvas, column, code, gliders) {
+    const { rows, mark } = picture(column, code, gliders)
+    canvas.width = WIDTH
+    canvas.height = HEIGHT
+    const context = canvas.getContext('2d')
+    const image = context.createImageData(WIDTH, HEIGHT)
+    rows.forEach((row, y) => row.forEach((v, x) => image.data.set([...palette[v], 255], (y * WIDTH + x) * 4)))
+    context.putImageData(image, 0, 0)
+    if (mark) {
+      for (const [lineWidth, strokeStyle] of [[5, '#fff'], [2.5, '#d6002f']]) {
+        Object.assign(context, { lineWidth, strokeStyle })
+        context.beginPath()
+        context.arc(mark.x + 0.5, mark.y + 0.5, 11, 0, 7)
+        context.stroke()
+      }
+    }
+    canvas.parentNode.href = link(column, code, rows[0])
+  }
+
+  // Up to a thousand pictures: only those near the screen are drawn, the others hold no pixels.
+  let observer
+  function show() {
+    const { key, row, filter } = parseHash(columns, location.hash) || { key: 'elementary', row: 'Complex', filter: '' }
+    const column = columns[key]
+    const base = `#${key}/${row.toLowerCase()}`
+    for (const a of document.querySelectorAll('.counts a')) {
+      if (a.getAttribute('href') === base) a.setAttribute('aria-current', 'true')
+      else a.removeAttribute('aria-current')
+    }
+
+    const all = select(column, row)
+    const codes = filter ? select(column, row, filter) : all
+    const options = filters(column, row)
+    const chip = (name, count, href, on) => {
+      const a = el('a', { href, textContent: `${name} ${count.toLocaleString('en-US')}` })
+      if (on) a.setAttribute('aria-current', 'true')
+      return a
+    }
+    const chips = el('p', { className: 'filters' }, chip('All', all.length, base, !filter),
+      ...options.map((f) => chip(f.name === 'gliders' ? 'with gliders' : f.name, f.count, `${base}/${f.name.toLowerCase()}`, f.name === filter)))
+
+    observer?.disconnect()
+    const seen = observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) draw(target, column, code(target), row === 'Gliders')
+        else target.width = target.height = 0
+      }
+    }, { rootMargin: '400px' })
+    const code = (canvas) => Number(canvas.dataset.code)
+    const tiles = codes.map((c) => {
+      const canvas = el('canvas', { width: 0, height: 0 })
+      canvas.dataset.code = c
+      canvas.setAttribute('aria-hidden', 'true')
+      const notes = [row === 'Gliders' && className(column, c), groupName(column, c), row !== 'Gliders' && hasGliders(column, c) && 'gliders']
+      seen.observe(canvas)
+      return el('li', {}, el('a', { href: link(column, c) }, canvas, el('b', { textContent: `${column.local ? 'Rule' : 'Code'} ${c}` })),
+        el('span', { textContent: notes.filter(Boolean).join(', ') }))
+    })
+
+    const text = row === 'Gliders' && column.init === 'single' ? about.GlidersSingle : about[row]
+    const pictures = column.init === 'single' ? about.single : about.random
+    results.replaceChildren(
+      el('h2', { textContent: `${column.name}: ${row === 'Gliders' ? 'with gliders' : row}` }),
+      el('p', { textContent: text }),
+      ...(options.length ? [chips] : []),
+      ...(about[filter] ? [el('p', { innerHTML: about[filter] })] : []),
+      el('p', { className: 'hint', textContent: row === 'Gliders' ? pictures.gliders : pictures.class }),
+      el('ul', { className: 'tiles' }, ...tiles),
+    )
+  }
+
+  addEventListener('hashchange', () => {
+    show()
+    // Beside the table the list is in view already, unless the page was scrolled down.
+    const top = results.getBoundingClientRect().top
+    if (top < 0 || top > innerHeight * 0.6) results.scrollIntoView()
+  })
+  show()
+}
+
+if (typeof document !== 'undefined') start()
+</script>
+  </body>
+</html>
