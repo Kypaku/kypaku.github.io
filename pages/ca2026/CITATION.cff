@@ -10,7 +10,7 @@ abstract: >-
 authors:
   - given-names: Andrey
     family-names: Kypaku
-version: 0.6.1
+version: 0.6.2
 date-released: "2026-12-24"
 license: MIT
 doi: 10.5281/zenodo.24893623
