@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- Written by scripts/software-page.ts: edit that file, not this one. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Programs for one-dimensional cellular automata | CA2026</title>
+    <meta name="description" content="A comparison of programs for one-dimensional cellular automata: supported rules, browser access, source code and what each one does better than CA2026.">
+    <link rel="canonical" href="https://kypaku.github.io/pages/ca2026/software.html">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://kypaku.github.io/pages/ca2026/software.html">
+    <meta property="og:title" content="Programs for one-dimensional cellular automata">
+    <meta property="og:description" content="A comparison of programs for one-dimensional cellular automata: supported rules, browser access, source code and what each one does better than CA2026.">
+    <meta property="og:image" content="https://kypaku.github.io/pages/ca2026/class-4/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Space-time diagram of code 1599: tangles of triangles between narrow pulsing columns">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+      :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; --line: color-mix(in srgb, currentColor 20%, transparent); }
+      body { max-width: 76rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
+      a { text-underline-offset: .2em; overflow-wrap: anywhere; }
+      nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
+      h1, h2 { line-height: 1.18; text-wrap: balance; }
+      h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 1.5rem 0 .6rem; }
+      h2 { font-size: 1.35rem; margin: 0; }
+      p { max-width: 78ch; margin: .6rem 0; }
+      header p { max-width: 82ch; }
+      .comparison { margin: 2rem 0 2.5rem; }
+      .comparison h2 { font-size: 1.35rem; margin: 0 0 .65rem; }
+      table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: .9rem; }
+      th, td { box-sizing: border-box; padding: .65rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+      thead th { border-top: 1px solid var(--line); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+      th:first-child { width: 22%; }
+      td:nth-child(2), th:nth-child(2) { width: 42%; }
+      td:nth-child(3), td:nth-child(4), th:nth-child(3), th:nth-child(4) { width: 18%; }
+      td span { display: block; color: color-mix(in srgb, currentColor 78%, transparent); }
+      .ours > * { border-top: 2px solid currentColor; background: color-mix(in srgb, currentColor 5%, transparent); }
+      .badge { display: inline-block; border: 1px solid var(--line); border-radius: .25rem; padding: 0 .3rem; font-size: .75rem; white-space: nowrap; }
+      section { border-top: 1px solid var(--line); padding: 1.6rem 0; scroll-margin-top: 1rem; }
+      section:target { outline: 2px solid; outline-offset: .5rem; }
+      .sources { max-width: 100%; font-size: .8rem; color: color-mix(in srgb, currentColor 78%, transparent); }
+      .notes { margin-top: 1.5rem; }
+      @media (max-width: 42rem) {
+        body { padding-left: 1rem; padding-right: 1rem; }
+        table, tbody, tr, th, td { display: block; width: 100%; }
+        thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+        tbody tr { border: 1px solid var(--line); margin-bottom: 1rem; }
+        tbody th, tbody td, tbody td:nth-child(2) { width: 100%; border: 0; border-bottom: 1px solid var(--line); padding: .55rem .7rem; }
+        tbody tr > :last-child { border-bottom: 0; }
+        tbody td::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .2rem; }
+        .ours > * { border-top: 0; }
+      }
+    </style>
+  </head>
+  <body>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114911882', 'ym');
+
+    ym(114911882, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114911882" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+    <nav aria-label="Site"><a href="./">CA2026 simulator</a><a href="./examples.html">Rule examples</a><a href="./class-4-candidates.html">Class 4 candidates</a><a href="./dataset.html">Rule table</a><a href="./papers.html">Papers</a></nav>
+    <main>
+      <header>
+        <h1>Programs for one-dimensional cellular automata</h1>
+        <p>This page compares the one-dimensional rules, browser access and source availability of these programs. The facts were read from the programs’ own pages on 28 December 2026.</p>
+        <p>CA2026 is our own program. Every program below does something it cannot do, so the useful choice depends on what you want to try.</p>
+      </header>
+      <div class="comparison">
+        <h2 id="comparison-title">Programs at a glance</h2>
+        <table aria-labelledby="comparison-title">
+          <colgroup><col class="program"><col class="rules"><col class="browser"><col class="code"></colgroup>
+          <thead><tr><th scope="col">Program</th><th scope="col">Rules</th><th scope="col">Browser</th><th scope="col">Code</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://cellex.ea9c.com/">Cellex</a></th>
+              <td data-label="Rules">Any rule table with up to 4,096 entries: up to 11 cells with two colors. Totalistic and reversible rules too. The palette shows 7 colors.</td>
+              <td data-label="Browser"><strong>Yes</strong></td>
+              <td data-label="Code"><a href="https://github.com/mathieucaroff/cellex">Open</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://mcell.ca/">MCell</a></th>
+              <td data-label="Rules">Binary rules by Wolfram code, and totalistic rules that read up to 21 cells. Further colors only show the age of a cell.</td>
+              <td data-label="Browser"><strong>Yes</strong></td>
+              <td data-label="Code"><a href="https://github.com/MiDevel/mcell-webapp">Open (MIT with attribution)</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://ccl.northwestern.edu/netlogo/models/CA1DTotalistic">NetLogo, model “CA 1D Totalistic”</a></th>
+              <td data-label="Rules">All 2,187 totalistic rules with three colors and three cells. Other models of the library run the 256 elementary rules.</td>
+              <td data-label="Browser"><strong>Yes</strong><span>Browser (NetLogo Web) or desktop</span></td>
+              <td data-label="Code"><a href="https://github.com/NetLogo/models">Open (model: CC BY-NC-SA 3.0)</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://fourmilab.ch/cellab/webca/">WebCA (Cellular Automata Laboratory)</a></th>
+              <td data-label="Rules">The 256 elementary rules by number, and any rule you write as a short JavaScript program, with up to 256 states.</td>
+              <td data-label="Browser"><strong>Yes</strong></td>
+              <td data-label="Code"><a href="https://fourmilab.ch/cellab/">Rule programs in the public domain</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://demonstrations.wolfram.com/ExamplesOf1DThreeColorTotalisticCellularAutomata/">Wolfram Demonstrations</a></th>
+              <td data-label="Rules">Each demonstration shows its own set of rules, for example three-color totalistic ones.</td>
+              <td data-label="Browser"><strong>Yes</strong></td>
+              <td data-label="Code">Notebook to download</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://golly.sourceforge.io/">Golly</a></th>
+              <td data-label="Rules">The 256 elementary rules, and totalistic rules with up to 4 colors that read up to 9 cells, through the script 1D.lua.</td>
+              <td data-label="Browser"><strong>No</strong><span>Windows, macOS, Linux. A web version exists; we did not check the script there.</span></td>
+              <td data-label="Code"><a href="https://sourceforge.net/projects/golly/">Open</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://ddlab.com/">DDLab</a></th>
+              <td data-label="Rules">Any rule table with 2 to 8 colors that reads up to 13 cells, totalistic rules up to 25 cells; less with many colors.</td>
+              <td data-label="Browser"><strong>No</strong><span>Linux, macOS, Cygwin, DOS</span></td>
+              <td data-label="Code"><a href="https://ddlab.com/">Open (GPL); institutions pay a registration fee</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://cellpylib.org/">CellPyLib</a></th>
+              <td data-label="Rules">Any number of colors and any neighborhood: tables, totalistic, reversible and asynchronous rules, or your own function.</td>
+              <td data-label="Browser"><strong>No</strong><span>Python library</span></td>
+              <td data-label="Code"><a href="https://github.com/lantunes/cellpylib">Open (Apache 2.0)</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://reference.wolfram.com/language/ref/CellularAutomaton.html">CellularAutomaton in Wolfram Language</a></th>
+              <td data-label="Rules">Any number of colors and any range, totalistic, weighted, of higher order, or your own function.</td>
+              <td data-label="Browser"><strong>No</strong><span>Mathematica and other Wolfram products</span></td>
+              <td data-label="Code">Closed, commercial</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/lcbarnett/caxplor">caxplor</a></th>
+              <td data-label="Rules">Tables with two colors; the number of cells read can be set.</td>
+              <td data-label="Browser"><strong>No</strong><span>Linux, built from source</span></td>
+              <td data-label="Code"><a href="https://github.com/lcbarnett/caxplor">Open (GPL 3.0)</a></td>
+            </tr>
+            <tr class="ours">
+              <th scope="row"><a href="./">CA2026</a> <span class="badge">this site</span></th>
+              <td data-label="Rules">2 to 36 colors, 3, 5 or 7 cells, and rules that read up to 8 previous rows. Totalistic rules, rule tables, and a mode in which cells emit the next row.</td>
+              <td data-label="Browser"><strong>Yes</strong></td>
+              <td data-label="Code"><a href="https://github.com/Kypaku/cellular-automata-explorer">Open (MIT)</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <section id="cellex">
+        <h2><a href="https://cellex.ea9c.com/">Cellex</a></h2>
+        <p><strong>Strengths:</strong> Scrolls down without end, zooms, reads up to 11 cells, runs reversible rules, and shows how a change of one cell spreads.</p>
+        <p><strong>Choose it</strong> to watch one rule for a long time. It is the program closest to CA2026.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://github.com/mathieucaroff/cellex/blob/HEAD/README.md">github.com: README.md</a> · <a href="https://github.com/mathieucaroff/cellex/blob/HEAD/DOCUMENTATION.md">github.com: DOCUMENTATION.md</a></p>
+      </section>
+      <section id="mcell">
+        <h2><a href="https://mcell.ca/">MCell</a></h2>
+        <p><strong>Strengths:</strong> Also runs 11 families of two-dimensional rules and comes with more than 1,500 patterns.</p>
+        <p><strong>Choose it</strong> for one- and two-dimensional automata in one place, with patterns to start from.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://mcell.ca/pages/mcell.html">mcell.ca: mcell.html</a> · <a href="https://mcell.ca/pages/families.html">mcell.ca: families.html</a></p>
+      </section>
+      <section id="netlogo">
+        <h2><a href="https://ccl.northwestern.edu/netlogo/models/CA1DTotalistic">NetLogo, model “CA 1D Totalistic”</a></h2>
+        <p><strong>Strengths:</strong> Made for teaching: explanations, things to try, and a short program that students can read and change.</p>
+        <p><strong>Choose it</strong> for a lesson.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://ccl.northwestern.edu/netlogo/models/CA1DTotalistic">ccl.northwestern.edu: CA1DTotalistic</a></p>
+      </section>
+      <section id="webca">
+        <h2><a href="https://fourmilab.ch/cellab/webca/">WebCA (Cellular Automata Laboratory)</a></h2>
+        <p><strong>Strengths:</strong> Rules can be programs, not only tables. Runs two-dimensional rules and has a detailed manual with a history of the subject.</p>
+        <p><strong>Choose it</strong> to invent a rule that no table can describe.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://fourmilab.ch/cellab/manual/webca.html">fourmilab.ch: webca.html</a> · <a href="https://fourmilab.ch/cellab/manual/rules.html">fourmilab.ch: rules.html</a></p>
+      </section>
+      <section id="wolfram-demonstrations">
+        <h2><a href="https://demonstrations.wolfram.com/ExamplesOf1DThreeColorTotalisticCellularAutomata/">Wolfram Demonstrations</a></h2>
+        <p><strong>Strengths:</strong> Many small demonstrations, each about a single idea, often with a reference to <cite>A New Kind of Science</cite>.</p>
+        <p><strong>Choose it</strong> to see one idea explained with a few sliders.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://demonstrations.wolfram.com/ExamplesOf1DThreeColorTotalisticCellularAutomata/">demonstrations.wolfram.com: ExamplesOf1DThreeColorTotalisticCellularAutomata</a> · <a href="https://demonstrations.wolfram.com/CellularAutomatonBrowser/">demonstrations.wolfram.com: CellularAutomatonBrowser</a></p>
+      </section>
+      <section id="golly">
+        <h2><a href="https://golly.sourceforge.io/">Golly</a></h2>
+        <p><strong>Strengths:</strong> Very large patterns: the hashing algorithm can jump far ahead in time. Scripts in Lua and Python.</p>
+        <p><strong>Choose it</strong> for huge patterns, above all two-dimensional ones.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://golly.sourceforge.io/">golly.sourceforge.io</a> · <a href="https://sourceforge.net/p/golly/code/ci/master/tree/Scripts/Lua/1D.lua">sourceforge.net: 1D.lua</a></p>
+      </section>
+      <section id="ddlab">
+        <h2><a href="https://ddlab.com/">DDLab</a></h2>
+        <p><strong>Strengths:</strong> Made for basins of attraction, that is, all states and where they lead; CA2026 has them only for small rings. Also random networks, and automatic sorting of rules by entropy.</p>
+        <p><strong>Choose it</strong> for serious work on basins of attraction.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://ddlab.com/">ddlab.com</a> · <a href="https://users.sussex.ac.uk/~andywu/update_dec03.html">users.sussex.ac.uk: update_dec03.html</a></p>
+      </section>
+      <section id="cellpylib">
+        <h2><a href="https://cellpylib.org/">CellPyLib</a></h2>
+        <p><strong>Strengths:</strong> A library: use it in your own scripts, with entropy and mutual information included. Also two-dimensional rules.</p>
+        <p><strong>Choose it</strong> to do your own experiments in Python.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://github.com/lantunes/cellpylib">github.com: cellpylib</a></p>
+      </section>
+      <section id="wolfram-language">
+        <h2><a href="https://reference.wolfram.com/language/ref/CellularAutomaton.html">CellularAutomaton in Wolfram Language</a></h2>
+        <p><strong>Strengths:</strong> The most general rules of all, in any number of dimensions, inside a complete system for mathematics.</p>
+        <p><strong>Choose it</strong> if you have a license and want to continue with the results in the same notebook.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://reference.wolfram.com/language/ref/CellularAutomaton.html">reference.wolfram.com: CellularAutomaton.html</a></p>
+      </section>
+      <section id="caxplor">
+        <h2><a href="https://github.com/lcbarnett/caxplor">caxplor</a></h2>
+        <p><strong>Strengths:</strong> Fast, and it can pass the diagram through a second rule as a filter, which makes gliders on a busy background visible.</p>
+        <p><strong>Choose it</strong> to look for gliders in two-color rules on Linux.</p>
+        <p class="sources"><strong>Sources:</strong> <a href="https://github.com/lcbarnett/caxplor/blob/HEAD/README.md">github.com: README.md</a></p>
+      </section>
+      <section id="ca2026">
+        <h2><a href="./">CA2026</a> <span class="badge">this site</span></h2>
+        <p><strong>Strengths:</strong> Tests many rules in one go for class, gliders and chaos, and marks what it finds. For a single rule it finds predecessors and draws the basins of attraction of a small ring. A link carries the rule and its first row, so others can see the same picture. The results for three complete rule spaces are an <a href="./dataset.html">open dataset</a>.</p>
+        <p><strong>Limits:</strong> One dimension only, and at most seven cells in a row. The diagram has a fixed height and does not scroll on. There is no option for reversible rules, and no scripting inside the program.</p>
+      </section>
+      <section class="notes">
+        <h2>Correction or another program?</h2>
+        <p>Authors and users: please report mistakes or missing programs by <a href="https://github.com/kypaku/cellular-automata-explorer/issues">opening an issue</a>.</p>
+      </section>
+    </main>
+    <footer><a href="./CITATION.cff" download>Cite CA2026 (CITATION.cff)</a></footer>
+  </body>
+</html>
