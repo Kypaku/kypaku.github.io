@@ -19,17 +19,34 @@
     <meta name="twitter:card" content="summary_large_image">
     <style>
       :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; --line: color-mix(in srgb, currentColor 20%, transparent); }
-      body { max-width: 76rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
+      body { max-width: 100rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
       a { text-underline-offset: .2em; overflow-wrap: anywhere; }
       nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
       h1, h2, h3 { line-height: 1.18; text-wrap: balance; }
       h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 1.5rem 0 .6rem; }
-      h2 { font-size: 1.55rem; margin: 0; scroll-margin-top: 1rem; }
+      h2 { font-size: 1.55rem; margin: 0; }
       h3 { font-size: 1.2rem; margin: 0; }
       p { max-width: 72ch; margin: .6rem 0; }
       header p { max-width: 82ch; }
-      .questions { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin-top: 1rem; }
-      section { padding-top: 2.25rem; }
+      .page-layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+      .contents { position: sticky; top: 1rem; margin-top: 1.5rem; min-width: 0; }
+      .contents-panel { box-sizing: border-box; display: block; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 0 .35rem 0 0; border-right: 1px solid var(--line); scrollbar-gutter: stable; }
+      .contents-panel h2 { margin: 0 0 .7rem; font-size: 1rem; }
+      .contents-panel ol, .contents-panel ul { margin: 0; padding-left: 1.15rem; }
+      .contents-panel ol { padding-left: 0; list-style: none; }
+      .contents-panel li + li { margin-top: .35rem; }
+      .contents-panel ul { margin-top: .3rem; }
+      .contents-panel a { display: block; padding: .08rem .25rem; }
+      .contents-panel a[aria-current] { background: color-mix(in srgb, currentColor 16%, transparent); font-weight: 700; }
+      .contents-panel a:focus-visible { outline: 2px solid; outline-offset: 1px; }
+      .contents-toggle { display: none; }
+      .contents-panel > ol > li > a { font-weight: 600; }
+      .contents-panel ul { padding-left: 1rem; list-style: none; }
+      .contents-panel ul > li { list-style: none; }
+      .contents-panel a { text-decoration: none; }
+      .contents-panel a:hover, .contents-panel a:focus-visible { text-decoration: underline; }
+      main { min-width: 0; max-width: 70rem; }
+      section { padding-top: 2.25rem; scroll-margin-top: 1rem; }
       section > h2 { padding-top: 1rem; border-top: 1px solid var(--line); }
       .question-intro { margin-bottom: 1.5rem; }
       article { padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
@@ -42,12 +59,69 @@
       .citation { margin-top: .35rem; }
       .links, .run { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       .run { font-weight: 600; }
+      .paper-summary { margin: .85rem 0 1rem; max-width: 72ch; }
+      .paper-summary summary { width: fit-content; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+      .paper-summary summary:focus-visible { outline: 2px solid; outline-offset: 2px; }
+      .paper-summary p { margin: .65rem 0; }
+      .summary-note { font-size: .875rem; }
       .notes { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.5rem; }
       .notes h2 { margin: 0 0 .4rem; padding: 0; border: 0; font-size: 1.35rem; }
       footer { margin-top: 2rem; }
+      @media (max-width: 68.749rem) {
+        body { padding-top: 1rem; }
+        .js body { padding-top: 3.75rem; }
+        .page-layout { display: block; }
+        .js .contents { position: fixed; z-index: 10; inset: 0 0 auto; margin: 0; }
+        .contents-toggle { display: none; }
+        .js .contents-toggle {
+          display: flex;
+          align-items: center;
+          gap: .75rem;
+          width: 100%;
+          min-height: 2.75rem;
+          padding: .45rem clamp(1rem, 4vw, 3rem);
+          overflow: hidden;
+          border: 0;
+          border-bottom: 1px solid var(--line);
+          border-radius: 0;
+          color: inherit;
+          background: Canvas;
+          font: inherit;
+          text-align: left;
+          white-space: nowrap;
+        }
+        .contents-toggle-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .contents-toggle-action { flex: none; margin-left: auto; }
+        .contents-toggle-action::after { content: " ▼"; font-size: .75em; }
+        .contents-toggle[aria-expanded="true"] .contents-toggle-action::after { content: " ▲"; }
+        .contents-toggle:focus-visible { outline: 2px solid; outline-offset: -3px; }
+        .contents-panel { margin-top: 1.5rem; padding: 0 0 1rem; max-height: none; overflow: visible; border-right: 0; }
+        .contents-panel h2 { font-size: 1.2rem; }
+        .js .contents-panel {
+          position: fixed;
+          inset: 2.75rem 0 auto;
+          margin: 0;
+          max-height: calc(100dvh - 5rem);
+          padding: 1rem clamp(1rem, 4vw, 3rem);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          border-bottom: 1px solid var(--line);
+          background: Canvas;
+        }
+        .js .contents:not([data-open]) .contents-panel { display: none; }
+        .js main, .js body > footer { scroll-margin-top: 3.25rem; }
+        .js section, .js article { scroll-margin-top: 3.25rem; }
+      }
       @media (max-width: 48rem) {
         article.with-picture { grid-template-columns: minmax(0, 1fr); }
         article figure { max-width: 400px; }
+      }
+      @media print {
+        body { max-width: none; padding: 0; }
+        .page-layout { display: block; }
+        .js .contents, .contents { position: static; margin: 0 0 1.5rem; }
+        .js .contents-toggle, .contents-toggle { display: none; }
+        .js .contents-panel, .contents-panel { position: static; display: block !important; max-height: none; overflow: visible; border: 0; background: transparent; }
       }
     </style>
   </head>
@@ -67,19 +141,72 @@
 <!-- /Yandex.Metrika counter -->
 
     <nav aria-label="Site"><a href="./">CA2026 simulator</a><a href="./library.html">Library</a><a href="./examples.html">Rule examples</a><a href="./class-4-candidates.html">Class 4 candidates</a><a href="./dataset.html">Rule table</a><a href="./software.html">Other programs</a></nav>
-    <main>
-      <header>
-        <h1>Papers on one-dimensional cellular automata</h1>
-        <p>These 20 papers are grouped by question. Each description says what the paper shows. Where a paper studies a rule that the simulator can run, a link opens it; free full texts are linked where we found one.</p>
-        <p class="questions">
-          <a href="#classes">What are the classes?</a>
-          <a href="#automatic">How to find the class automatically?</a>
-          <a href="#gliders">Gliders and other particles</a>
-          <a href="#lifetime">How long does it take to settle?</a>
-          <a href="#universality">Which rules can compute anything?</a>
-          <a href="#journals">Journals</a>
-        </p>
-      </header>
+    <div class="page-layout">
+      <aside class="contents" id="contents">
+        <button class="contents-toggle" type="button" aria-expanded="false" aria-controls="contents-list" aria-label="Open contents: What are the classes?"><span class="contents-toggle-name">What are the classes?</span><span class="contents-toggle-action">Contents</span></button>
+        <nav class="contents-panel" id="contents-list" aria-label="Contents">
+          <h2>Contents</h2>
+          <ol>
+            <li>
+              <a href="#classes">What are the classes?</a>
+              <ul>
+                <li><a href="#wolfram-1984">Wolfram 1984</a></li>
+                <li><a href="#culik-yu-1988">Culik &amp; Yu 1988</a></li>
+                <li><a href="#li-packard-1990">Li &amp; Packard 1990</a></li>
+                <li><a href="#martinez-2013">Martínez 2013</a></li>
+                <li><a href="#vispoel-2022">Vispoel et al. 2022</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#automatic">How to find the class automatically?</a>
+              <ul>
+                <li><a href="#wuensche-1999">Wuensche 1999</a></li>
+                <li><a href="#zenil-2013">Zenil 2013</a></li>
+                <li><a href="#vispoel-2023">Vispoel et al. 2023</a></li>
+                <li><a href="#rollier-2025">Rollier et al. 2025</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#gliders">Gliders and other particles</a>
+              <ul>
+                <li><a href="#boccara-1991">Boccara et al. 1991</a></li>
+                <li><a href="#hanson-crutchfield-1997">Hanson &amp; Crutchfield 1997</a></li>
+                <li><a href="#martinez-2012">Martínez et al. 2012</a></li>
+                <li><a href="#sabrie-torma-2026">Sabrié &amp; Törmä 2026</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#lifetime">How long does it take to settle?</a>
+              <ul>
+                <li><a href="#langton-1990">Langton 1990</a></li>
+                <li><a href="#hudcova-mikolov-2021">Hudcová &amp; Mikolov 2021</a></li>
+                <li><a href="#lei-2016">Lei 2016</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#universality">Which rules can compute anything?</a>
+              <ul>
+                <li><a href="#lindgren-nordahl-1990">Lindgren &amp; Nordahl 1990</a></li>
+                <li><a href="#cook-2004">Cook 2004</a></li>
+                <li><a href="#neary-woods-2006">Neary &amp; Woods 2006</a></li>
+                <li><a href="#ollinger-richard-2009">Ollinger &amp; Richard 2009</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#journals">Journals</a>
+              <ul>
+                <li><a href="#complex-systems">Complex Systems</a></li>
+                <li><a href="#journal-of-cellular-automata">Journal of Cellular Automata</a></li>
+              </ul>
+            </li>
+          </ol>
+        </nav>
+      </aside>
+      <main>
+        <header>
+          <h1>Papers on one-dimensional cellular automata</h1>
+          <p>These 20 papers are grouped by question. Each description says what the paper shows. Where a paper studies a rule that the simulator can run, a link opens it; free full texts are linked where we found one.</p>
+        </header>
       <section id="classes">
         <h2>What are the classes?</h2>
         <p class="question-intro">Wolfram sorted cellular automata by what they look like after a long time. These papers propose the classes, refine them and show where the idea reaches its limits.</p>
@@ -89,6 +216,14 @@
             <p class="citation">Stephen Wolfram · 1984 · <cite>Physica D 10, 1–35</cite></p>
             <p>The source of the four classes. The class 4 example is totalistic code 20 with two colors and five cells: most
               starts die out, a few leave structures that persist or move. Wolfram conjectures that class 4 rules can compute anything.</p>
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Do one-dimensional cellular automata show endless kinds of behavior, or only a few?</p>
+              <p><strong>Method.</strong> Wolfram ran many rules from random rows and compared the pictures. The main sample is all 32 symmetric totalistic rules with two colors and five cells that keep an empty row empty. He then measured how random the rows remain and how far a changed cell spreads.</p>
+              <p><strong>Result.</strong> Every rule he tried seemed to fit one of four classes: the row becomes uniform; separate stable or repeating structures remain; the pattern is chaotic; or localized structures appear, some of which move and live long. Class 4 was rare, 6–7% in the larger families. Its main example, code 20, dies out from about 93% of small starts and otherwise leaves structures that persist, a few of them moving.</p>
+              <p><strong>Not settled.</strong> The classes were judged by eye, and the paper calls many of its results tentative. That class 4 rules can compute anything is a conjecture here. Wolfram also considered two colors and three cells too simple for that; Cook’s 2004 proof for rule 110 showed otherwise.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://content.wolfram.com/sw-publications/2020/07/universality-complexity-cellular-automata.pdf">Free full text</a>
               <a href="https://doi.org/10.1016%2F0167-2789(84)90245-8">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=totalistic&amp;r=20&amp;n=5&amp;d=1&amp;init=custom&amp;seed=1011101101000000000100001100111010110100000110001101100111111100101111011010000011101100010011000001101101011100010110011100001010111100000110000100010110100111001100011001011110010101011000101010011010011010011100100110000111111011011100010011110100101100101101110100011011001000011001011011110111101100101110011100110010000100101110001011101111010000101011001101110000101010000011000110000011011000&amp;w=400&amp;h=200">Run code 20</a></p>
@@ -104,6 +239,7 @@
             <p class="citation">Karel Culik II, Sheng Yu · 1988 · <cite>Complex Systems 2, 177–190</cite></p>
             <p>No algorithm can decide for every cellular automaton which class it belongs to, not even between the two simplest classes.
               So every automatic classifier, ours included, can only give an estimate.</p>
+
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/02-2-2.pdf">Free full text</a></p>
 
           </div>
@@ -115,6 +251,7 @@
             <p class="citation">Wentian Li, Norman Packard · 1990 · <cite>Complex Systems 4, 281–297</cite></p>
             <p>Sorts the 88 distinct elementary rules into five classes and shows that rules of one class tend to be neighbors in the rule
               space. One of them has no counterpart in Wolfram’s scheme: in “locally chaotic” rules, such as 73, walls keep the disorder in separate compartments.</p>
+
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/04-3-3.pdf">Free full text</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;r=73&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1001110010100110101010000101100001001101011010111010111110111011000100111001111000100101000101001011100100111011011110101001011001110001010100110011001111000001001000111101011101000111010100010111001101100011110100010110001001100110011011000001000010010111011000100110100111101100011000001000111000100101000101100010001010101000101101101011101101000110001110000010111110000101111110010101100001111100&amp;w=400&amp;h=200">Run rule 73</a></p>
           </div>
@@ -129,6 +266,7 @@
             <p class="citation">Genaro J. Martínez · 2013 · <cite>Journal of Cellular Automata 8, 233–259</cite></p>
             <p>Compares the published classifications of the elementary rules side by side and adds one based on rules with memory.
               In its table of Wolfram’s classes, class IV has four rules: 41, 54, 106 and 110. A quick way to see where the authors disagree.</p>
+
             <p class="links"><a href="https://arxiv.org/abs/1306.5577">Free full text</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;r=41&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1000100001001011010111101011010010001111110011000111101101111110011010011010111100011111111110110101101010010100110001111100011110101000010100100010000111000000000100111000010001010110100001111111110111001011011001101010010101011110000111010100111010111100011110111111110010111101100010011000000001010111111101000011010000011110100011101001001010100001001100000010000110100000101010010011101100111101&amp;w=400&amp;h=200">Run rule 41</a>
               <a href="./#v=1&amp;s=2&amp;m=local&amp;r=106&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1000010111101111001110010110000110100101010111001001100111101001001110011101101101011000001011100110111111011001011010110101110100110010100101011110011000111011100100110101001000011010110011100111111111101111110111100100111000111111111011000000011010100110101000011001111111111100101000000101010111101110101111001011010011000101110101000000001001111101111011101011010001011101101100101010111111001101&amp;w=400&amp;h=200">Run rule 106</a></p>
@@ -144,6 +282,7 @@
             <p class="citation">Milan Vispoel, Aisling J. Daly, Jan M. Baetens · 2022 · <cite>Physica D 432, 133074</cite></p>
             <p>A review of classification methods, both those that read the rule table and those that look at the pattern.
               It finds that most schemes cover only the elementary rules, which leaves rules with more colors largely unsorted.</p>
+
             <p class="links"><a href="https://doi.org/10.1016%2Fj.physd.2021.133074">Journal page</a></p>
 
           </div>
@@ -159,6 +298,7 @@
             <p class="citation">Andrew Wuensche · 1999 · <cite>Complexity 4(3), 47–66</cite></p>
             <p>Measures how often each line of the rule table is used and how much the entropy of these counts varies over time. High variance
               points to rules with gliders, and the same counts can filter out the background. The rule here, which reads seven cells, is his first figure.</p>
+
             <p class="links"><a href="https://users.sussex.ac.uk/~andywu/downloads/papers/cplex.pdf">Free full text</a>
               <a href="https://doi.org/10.1002%2F(SICI)1099-0526(199901%2F02)4%3A3%3C47%3A%3AAID-CPLX9%3E3.0.CO%3B2-V">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;rule=000001110000101101111001000011010100110010110010110111001001111101101001010111111110111100100111011100000011100101100010110111&amp;n=7&amp;d=1&amp;init=custom&amp;seed=1101011010111000101100100001001001000111111011011010010010100101001101011011111110010010001100010110111000001010101101001010011010110000111110000010011011100100101100111110100000100010001100100100101000100111100111010000110010111001010100110000101111001111001100011100101101110011101011000000010001010011011110100000101010110001010000110110010100110010010100111111001110100111100110011011011100000010&amp;w=400&amp;h=200">Run the seven-cell rule</a></p>
@@ -175,6 +315,7 @@
             <p>Compresses the diagrams: what shrinks little counts as complex. Of the 2,187 three-color totalistic rules, 1,059 do not compress well after
               50 steps, and the share grows with more colors and wider neighborhoods. The measure does not separate class 4 from chaos.
               It builds on <a href="https://arxiv.org/abs/0910.4042">an earlier paper</a> that found clusters close to Wolfram’s classes this way.</p>
+
             <p class="links"><a href="https://arxiv.org/abs/1304.2816">Free full text</a>
               <a href="https://doi.org/10.1142%2FS0218127413501599">Journal page</a></p>
 
@@ -188,6 +329,7 @@
             <p>Changes one cell and follows how the difference spreads, separately for each pair of colors. The examples are three-color totalistic rules:
               420 is chaotic, 63, 114 and 231 stand for class IV. Code 136 is class III there, while we list it among the
               <a href="./class-4-candidates.html#code-136">class 4 candidates</a>.</p>
+
             <p class="links"><a href="https://biblio.ugent.be/publication/01GX89WVX0AZX14PKAKSVEGMWR/file/01GX8A2Y1KTMEBVBRTG1QRZDHE.pdf">Free full text</a>
               <a href="https://doi.org/10.1063%2F5.0139849">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=231&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1010100220210012111022022222220100021112122102201110000001010210110120020012220112002001021220011100010220102122212012020100211022112001122002002120211100101112122201111020012012011012112020101212011122110122201220002102112022022211002021122120001102100020200111122221101120111212220000212002012011220110012022022221101021222000211112120011212211211002222210202220000221021021010000001110002001212202&amp;w=400&amp;h=200">Run code 231</a>
@@ -207,6 +349,7 @@
             <p class="citation">Michiel Rollier, Aisling J. Daly, Jan M. Baetens · 2025 · <cite>Emergence, Complexity and Computation, 49–70</cite></p>
             <p>Shows that earlier neural networks learned to recognize the rule itself instead of the behavior. The authors build a network that
               cannot take this shortcut, and it sorts the elementary rules into the five Li–Packard classes almost without error.</p>
+
             <p class="links"><a href="https://arxiv.org/abs/2409.02740">Free full text</a>
               <a href="https://doi.org/10.1007%2F978-3-031-81097-8_3">Journal page</a></p>
 
@@ -223,6 +366,7 @@
             <p class="citation">N. Boccara, J. Nasser, M. Roger · 1991 · <cite>Physical Review A 44, 866–875</cite></p>
             <p>Sorts the “particles” of simple rules by how they behave: some wander at random and annihilate, others keep a constant speed and
               turn into new ones when they meet. In rule 54 their number falls very slowly, roughly as time to the power −0.15.</p>
+
             <p class="links"><a href="https://doi.org/10.1103%2FPhysRevA.44.866">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;r=54&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1111110110010110000010110111010011001011101100010101101001100001010101001100011101100101000011101111111001111001101011001010100100111001111000010011111100100100000100101000101100010101111001000011111101000101111101101010110000000111010100000001101011011000001001000111101101001101101011110001101001011000010100111111100101011010001001000001010010011111100001000110000100000101100000011010011101000101&amp;w=400&amp;h=200">Run rule 54</a></p>
           </div>
@@ -237,6 +381,7 @@
             <p class="citation">James E. Hanson, James P. Crutchfield · 1997 · <cite>Physica D 103, 169–189</cite></p>
             <p>Takes rule 54 apart. A filter removes the regular background, so that only the particles remain; then the paper lists them and
               studies what their collisions produce.</p>
+
             <p class="links"><a href="https://doi.org/10.1016%2FS0167-2789(96)00259-X">Journal page</a></p>
 
           </div>
@@ -248,6 +393,7 @@
             <p class="citation">Genaro J. Martínez, Andrew Adamatzky, Fangyue Chen, Leon Chua · 2012 · <cite>Complex Systems 21, 117–142</cite></p>
             <p>Looks for collisions after which the gliders fly on unchanged, like solitons. Rule 110 has them between two gliders; in rule 54
               they take several gliders at once, and the paper gives a catalog of 14.</p>
+
             <p class="links"><a href="https://arxiv.org/abs/1301.6258">Free full text</a>
               <a href="https://doi.org/10.25088%2FComplexSystems.21.2.117">Journal page</a></p>
 
@@ -260,6 +406,7 @@
             <p class="citation">Hervé Sabrié, Ilkka Törmä · 2026 · <cite>Ergodic Theory and Dynamical Systems 46(9), 2293–2312</cite></p>
             <p>In rule 18 “kinks” wander through the pattern and annihilate in pairs. Since the 1980s it has been conjectured that they thin out as fast
               as random walkers do. The paper finds a gap in a published proof that they disappear at all, so even this simple rule is not settled.</p>
+
             <p class="links"><a href="https://arxiv.org/abs/2308.12744">Free full text</a>
               <a href="https://doi.org/10.1017%2Fetds.2026.10300">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;r=18&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0011001111010111111001000000000011010001001100100001010000100110000111101101010100100010101111001010001110001000010010100100100100110100000011100010010000100001111101110000000101100110001000111011000111100001001011010100001100000001110110110011101111010000101101011111110111001011010000001010101101001000100010111010100011100100011010011011100110001011000111010001110100110001000101110111011111110010&amp;w=400&amp;h=200">Run rule 18</a></p>
@@ -279,6 +426,7 @@
             <p class="citation">Christopher G. Langton · 1990 · <cite>Physica D 42, 12–37</cite></p>
             <p>Orders rules by λ, the share of the rule table that does not lead to the quiet state. Between order and chaos the time to settle grows
               sharply, and Langton places class 4 there. The one-dimensional examples have four colors and read five cells.</p>
+
             <p class="links"><a href="https://www.osti.gov/servlets/purl/7264125">Free full text</a>
               <a href="https://doi.org/10.1016%2F0167-2789(90)90064-V">Journal page</a></p>
 
@@ -291,6 +439,14 @@
             <p class="citation">Barbora Hudcová, Tomáš Mikolov · 2021 · <cite>Artificial Life 27, 220–245</cite></p>
             <p>Measures the average time to settle on larger and larger rings and classifies rules by its growth. For chaotic rules such as 45 it is
               exponential, for rule 110 and code 1635 linear. Our <a href="./class-4-candidates.html">class 4 candidates</a> were found with this method.</p>
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Can complex rules be found by a number instead of by looking at pictures?</p>
+              <p><strong>Method.</strong> On a ring of cells every run finally repeats. The authors count the steps before that, average them over random starts, and watch how the average grows with the ring. The curve is then matched to one of five kinds: bounded, logarithmic, linear, polynomial or exponential.</p>
+              <p><strong>Result.</strong> Of the 88 different elementary rules, 27 were bounded, 39 logarithmic, 8 linear and 6 exponential; the other 8 formed two special groups. Orderly rules fell into the first two kinds and chaotic ones into the last. Rule 110 was linear, as were the Game of Life and three-color code 1635, measured on rings of up to 400 cells. Most other three-color rules that Wolfram had listed as possibly complex were logarithmic. The method also separated order from chaos in random Boolean networks, and was tried on Turing machines.</p>
+              <p><strong>Not settled.</strong> Linear growth does not prove complexity: class 2 rules such as 184 have it too, while rule 54, often seen as complex, came out exponential. The authors warn that on larger rings a linear rule may turn out to be logarithmic or exponential.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://arxiv.org/abs/2108.01573">Free full text</a>
               <a href="https://doi.org/10.1162%2Fartl_a_00342">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1635&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1100000112120011110111102100000212010201001000200200022201020002221122122212120100110020221220101010120221001021222202200020101012221200220112022121022021102202221002102022100222101011002120121001102122122011020100100110100022222201001002222010221210202021120112001021100202101012210010221221100012100212111120012220211122101111010110111010212210220001121110112012100012111122220210221211102221120101&amp;w=400&amp;h=200">Run code 1635</a>
@@ -307,6 +463,7 @@
             <p class="citation">Minjie Lei · 2016 · <cite>Complex Systems 25, 285–296</cite></p>
             <p>Code 1599 is known for running 8,282 steps from a single cell before it repeats. Lei starts it on striped backgrounds instead, and it draws
               patterns of much simpler rules, among them the nested triangles of rule 150. These runs use the first rows printed in the paper.</p>
+
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/25-4-3.pdf">Free full text</a>
               <a href="https://doi.org/10.25088%2FComplexSystems.25.4.285">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1599&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110212001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110&amp;w=400&amp;h=200">Run it like rule 150</a>
@@ -326,6 +483,7 @@
             <h3>Universal computation in simple one-dimensional cellular automata</h3>
             <p class="citation">Kristian Lindgren, Mats G. Nordahl · 1990 · <cite>Complex Systems 4, 299–318</cite></p>
             <p>Constructs two small universal rules: one with seven colors that reads three cells, and one with four colors that reads five.</p>
+
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/04-3-4.pdf">Free full text</a></p>
 
           </div>
@@ -337,6 +495,14 @@
             <p class="citation">Matthew Cook · 2004 · <cite>Complex Systems 15, 1–40</cite></p>
             <p>The proof that rule 110, with two colors and three cells, is universal. Gliders carry the data, and their collisions do the computing.
               It needs a carefully prepared first row; a random one, as here, only shows the gliders.</p>
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Can rule 110, with only two colors and three cells, carry out any computation?</p>
+              <p><strong>Method.</strong> Cook did not design a new rule. He studied the gliders that rule 110 forms by itself and looked for collisions that could be put to use. The proof is a chain: any Turing machine can be imitated by a tag system, which edits a string by a fixed table; that by a simpler cyclic tag system; and that by gliders of rule 110. Standing gliders hold the data, moving ones bring new data, and the distances between them encode the symbols.</p>
+              <p><strong>Result.</strong> Rule 110 is universal. It follows that no algorithm can decide for every prepared start whether the pattern will ever become periodic, or whether a certain glider will ever appear. The paper also gives very small Turing machines that are universal because they imitate rule 110.</p>
+              <p><strong>Not settled.</strong> The proof needs an infinitely long row, with a precisely placed program in the middle and repeating patterns on both sides. It does not say that a random row computes anything. Nor does it ask how fast such a computer is; Neary and Woods took that up in 2006.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/15-1-1.pdf">Free full text</a>
               <a href="https://doi.org/10.25088%2FComplexSystems.15.1.1">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;r=110&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0000011000000100011100000010101101100011111010011011001100100011101011110101110110010110011000000010001011001101010111101110000000111101011000100010111000100110101011100111001010000001101111001111000110000001110000101100110001000011101011011011001110011011011101100100010111011111101100011101111111000000000010101010010001110111111010011101111100010010110010111010100111101101001100011011101101100000&amp;w=400&amp;h=200">Run rule 110</a></p>
@@ -352,6 +518,7 @@
             <p class="citation">Turlough Neary, Damien Woods · 2006 · <cite>ICALP 2006, Lecture Notes in Computer Science 4051, 132–143</cite></p>
             <p>Rule 110 simulates a Turing machine in polynomial time; before, the known construction was exponentially slower. It follows that predicting
               the rule is as hard as any problem solvable in polynomial time, so a real shortcut is unlikely to exist.</p>
+
             <p class="links"><a href="https://mural.maynoothuniversity.ie/id/eprint/15737/1/DW_P-completeness.pdf">Free full text</a>
               <a href="https://doi.org/10.1007%2F11786986_13">Journal page</a></p>
 
@@ -364,6 +531,7 @@
             <p class="citation">Nicolas Ollinger, Gaétan Richard · 2009 · <cite>Electronic Proceedings in Theoretical Computer Science 1, 205–214</cite></p>
             <p>Asks for more than computing: an “intrinsically universal” rule can imitate every other cellular automaton. The authors build one with
               four colors that reads three cells; the smallest one before it had six.</p>
+
             <p class="links"><a href="https://arxiv.org/abs/0906.3227">Free full text</a>
               <a href="https://doi.org/10.4204%2FEPTCS.1.20">Journal page</a></p>
 
@@ -371,9 +539,9 @@
 
         </article>
       </section>
-      <section id="journals">
-        <h2>Journals</h2>
-        <p class="question-intro">Two journals that regularly publish work on cellular automata.</p>
+        <section id="journals">
+          <h2>Journals</h2>
+          <p class="question-intro">Two journals that regularly publish work on cellular automata.</p>
         <article id="complex-systems">
           <h3>Complex Systems</h3>
           <p>Founded by Stephen Wolfram in 1987 and published four times a year. It covers systems with simple parts and complex behavior:
@@ -396,13 +564,170 @@
             <a href="https://www.oldcitypublishing.com/journals/jca-home/jca-issue-contents/">All issues</a></p>
           <p class="citation">On this page: <a href="#martinez-2013">A note on elementary cellular automata classification</a> (2013).</p>
         </article>
-      </section>
-      <section class="notes">
-        <h2>Something missing?</h2>
-        <p>Know a paper that belongs here? Please <a href="https://github.com/kypaku/cellular-automata-explorer/issues">open an issue</a>.</p>
-        <p>See also the <a href="./examples.html">rule examples</a>, <a href="./class-4-candidates.html">class 4 candidates</a>, <a href="./dataset.html">rule table</a> and <a href="./software.html">other programs</a>.</p>
-      </section>
-    </main>
+        </section>
+        <section class="notes">
+          <h2>Something missing?</h2>
+          <p>Know a paper that belongs here? Please <a href="https://github.com/kypaku/cellular-automata-explorer/issues">open an issue</a>.</p>
+          <p>See also the <a href="./examples.html">rule examples</a>, <a href="./class-4-candidates.html">class 4 candidates</a>, <a href="./dataset.html">rule table</a> and <a href="./software.html">other programs</a>.</p>
+        </section>
+      </main>
+    </div>
     <footer><a href="./CITATION.cff" download>Cite CA2026 (CITATION.cff)</a></footer>
+    <script>
+      (() => {
+        const contents = document.querySelector('#contents')
+        const panel = document.querySelector('#contents-list')
+        const toggle = document.querySelector('.contents-toggle')
+        const links = [...panel.querySelectorAll('a')]
+        const narrow = matchMedia('(max-width: 68.749rem)')
+        const groups = [...document.querySelectorAll('main > section[id]')].map((section) => ({
+          id: section.id,
+          title: section.querySelector('h2').textContent,
+          targets: [section, ...section.querySelectorAll('article[id]')],
+        }))
+        let active = ''
+        let queued = false
+        let pinned = ''
+        let pinnedY = null
+        document.documentElement.classList.add('js')
+
+        const linkFor = (id) => links.find((link) => link.hash === '#' + id)
+        const groupFor = (target) => groups.find((group) => group.targets.includes(target))
+        const isOpen = () => contents.hasAttribute('data-open')
+
+        function labelToggle(groupTitle) {
+          const verb = isOpen() ? 'Close' : 'Open'
+          toggle.setAttribute('aria-label', verb + ' contents: ' + groupTitle)
+        }
+
+        function syncInert() {
+          if (narrow.matches && !contents.hasAttribute('data-open')) panel.inert = true
+          else panel.inert = false
+        }
+
+        function close(returnFocus = false) {
+          contents.removeAttribute('data-open')
+          toggle.setAttribute('aria-expanded', 'false')
+          labelToggle(toggle.querySelector('.contents-toggle-name').textContent)
+          syncInert()
+          if (returnFocus) toggle.focus()
+        }
+
+        function reveal(link) {
+          const panelBox = panel.getBoundingClientRect()
+          const linkBox = link.getBoundingClientRect()
+          const breathingRoom = linkBox.height * 2.5
+          if (linkBox.top < panelBox.top + breathingRoom) {
+            panel.scrollTop += linkBox.top - panelBox.top - breathingRoom
+          } else if (linkBox.bottom > panelBox.bottom - breathingRoom) {
+            panel.scrollTop += linkBox.bottom - panelBox.bottom + breathingRoom
+          }
+        }
+
+        function mark(target, exact = false) {
+          const group = groupFor(target)
+          if (!group) return
+          const ids = exact || target === group.targets[0] ? [target.id] : [group.id, target.id]
+          active = target.id
+          for (const link of links) {
+            if (ids.includes(link.hash.slice(1))) link.setAttribute('aria-current', 'location')
+            else link.removeAttribute('aria-current')
+          }
+          toggle.querySelector('.contents-toggle-name').textContent = group.title
+          labelToggle(group.title)
+          reveal(linkFor(target.id) ?? linkFor(group.id))
+        }
+
+        function jumpY(target) {
+          const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+          return Math.max(0, Math.min(
+            document.documentElement.scrollHeight - innerHeight,
+            target.getBoundingClientRect().top + scrollY - margin,
+          ))
+        }
+
+        function pin(target, y = scrollY) {
+          pinned = target.id
+          pinnedY = y
+          mark(target, true)
+        }
+
+        function update() {
+          queued = false
+          if (pinned) {
+            const target = document.getElementById(pinned)
+            if (target && (pinnedY === null || Math.abs(scrollY - pinnedY) <= 40)) {
+              mark(target, true)
+              return
+            }
+            pinned = ''
+            pinnedY = null
+            active = ''
+          }
+          const line = narrow.matches ? 80 : Math.min(180, innerHeight * .25)
+          let target = groups[0].targets[0]
+          if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+            target = groups.at(-1).targets.at(-1)
+          } else {
+            for (const group of groups) {
+              for (const candidate of group.targets) {
+                if (candidate.getBoundingClientRect().top <= line) target = candidate
+              }
+            }
+          }
+          if (target.id !== active) mark(target)
+        }
+
+        toggle.addEventListener('click', () => {
+          if (isOpen()) close()
+          else {
+            contents.setAttribute('data-open', '')
+            toggle.setAttribute('aria-expanded', 'true')
+            labelToggle(toggle.querySelector('.contents-toggle-name').textContent)
+            syncInert()
+            reveal(linkFor(active) ?? links[0])
+          }
+        })
+        panel.addEventListener('click', (event) => {
+          const link = event.target.closest('a')
+          if (!link) return
+          const target = document.querySelector(link.hash)
+          if (target) pin(target, jumpY(target))
+          if (narrow.matches) close()
+        })
+        for (const summary of document.querySelectorAll('.paper-summary summary')) {
+          summary.addEventListener('click', () => {
+            const article = summary.closest('article')
+            if (article) pin(article)
+          })
+        }
+        document.addEventListener('click', (event) => {
+          if (contents.hasAttribute('data-open') && !contents.contains(event.target)) close()
+        })
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && contents.hasAttribute('data-open')) close(true)
+        })
+        addEventListener('scroll', () => {
+          if (!queued) {
+            queued = true
+            requestAnimationFrame(update)
+          }
+        }, { passive: true })
+        addEventListener('resize', update)
+        addEventListener('hashchange', () => {
+          const target = document.getElementById(location.hash.slice(1))
+          if (target) pin(target)
+        })
+        narrow.addEventListener('change', () => {
+          close()
+          update()
+        })
+        syncInert()
+        const initial = document.getElementById(location.hash.slice(1))
+        if (initial) pin(initial, jumpY(initial))
+        else update()
+        addEventListener('load', update, { once: true })
+      })()
+    </script>
   </body>
 </html>
