@@ -239,7 +239,14 @@
             <p class="citation">Karel Culik II, Sheng Yu · 1988 · <cite>Complex Systems 2, 177–190</cite></p>
             <p>No algorithm can decide for every cellular automaton which class it belongs to, not even between the two simplest classes.
               So every automatic classifier, ours included, can only give an estimate.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Can a computer program sort every cellular automaton into the right class?</p>
+              <p><strong>Method.</strong> Wolfram had described the classes in words, so the authors first give exact definitions. These look only at rows with finitely many filled cells: in class 1 every such row dies out, in class 2 every such row ends in a repeating pattern, in class 3 one can always decide whether one given row will turn into another, and class 4 takes in everything. Then they build automata that check the work of a Turing machine, so that the class depends on whether the machine ever stops.</p>
+              <p><strong>Result.</strong> No program can do it. Whether an automaton is in class 1, 2 or 3 is undecidable, and so is the choice between class 1 and class 2 alone. A class 1 automaton can also take an enormously long time to die out. An automaton that can compute anything is never in class 3.</p>
+              <p><strong>Not settled.</strong> The result rules out one method for all automata; a single rule may still be easy to classify. The formal classes are wider than Wolfram’s, though classes 1 and 2 agree with his for the two-color totalistic rules that read five cells. For two of those rules, codes 20 and 52, the authors could not tell whether they belong to class 3.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/02-2-2.pdf">Free full text</a></p>
 
           </div>
@@ -251,7 +258,14 @@
             <p class="citation">Wentian Li, Norman Packard · 1990 · <cite>Complex Systems 4, 281–297</cite></p>
             <p>Sorts the 88 distinct elementary rules into five classes and shows that rules of one class tend to be neighbors in the rule
               space. One of them has no counterpart in Wolfram’s scheme: in “locally chaotic” rules, such as 73, walls keep the disorder in separate compartments.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> If you change one entry in the table of a rule, does its behavior stay the same?</p>
+              <p><strong>Method.</strong> The authors take the 88 distinct elementary rules and treat two rules as neighbors when their tables differ in one entry. They sort the rules into five classes by what happens from typical random rows: null (everything becomes uniform), fixed point, periodic, locally chaotic and chaotic. Then they count how often neighbors share a class.</p>
+              <p><strong>Result.</strong> Rules of one class cluster together: a neighbor is in the same class with a probability of about 0.3 to 0.5. Direct steps between very different classes, such as null and chaotic, are rare. Two entries of the table, the results for 000 and for 111, already say much about the type of behavior. Three rules are locally chaotic: 26, 73 and 154.</p>
+              <p><strong>Not settled.</strong> The borders are not sharp. Rules 54 and 110, often called class 4, are simply counted as chaotic here, and the authors say that such cases are ambiguous. That larger families of rules are arranged in the same way is only their guess.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/04-3-3.pdf">Free full text</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;r=73&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1001110010100110101010000101100001001101011010111010111110111011000100111001111000100101000101001011100100111011011110101001011001110001010100110011001111000001001000111101011101000111010100010111001101100011110100010110001001100110011011000001000010010111011000100110100111101100011000001000111000100101000101100010001010101000101101101011101101000110001110000010111110000101111110010101100001111100&amp;w=400&amp;h=200">Run rule 73</a></p>
           </div>
@@ -266,7 +280,14 @@
             <p class="citation">Genaro J. Martínez · 2013 · <cite>Journal of Cellular Automata 8, 233–259</cite></p>
             <p>Compares the published classifications of the elementary rules side by side and adds one based on rules with memory.
               In its table of Wolfram’s classes, class IV has four rules: 41, 54, 106 and 110. A quick way to see where the authors disagree.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Many authors have sorted the 88 elementary rules. Do their classes agree?</p>
+              <p><strong>Method.</strong> Martínez puts about 17 classifications from 1984 to 2013 side by side with one of his own. His uses memory: each cell remembers its last few states, and the rule is applied to their majority, minority or parity. A rule is called strong, moderate or weak depending on what memory does to its class.</p>
+              <p><strong>Result.</strong> With memory, 39 rules are strong, 34 moderate and 15 weak. All four rules listed in Wolfram’s class IV (41, 54, 106 and 110) are strong. Memory can bring out complex behavior in 44 rules, but in none of the weak ones. Five rules (22, 54, 130, 146 and 152) can reach every class. The lists also show how authors differ: rule 54 is in class IV of Wolfram’s scheme, but in class 3 of another scheme that uses the same four numbers.</p>
+              <p><strong>Not settled.</strong> The note compares and does not judge which classification is right. It is mostly lists of rules, with few explanations, and it covers only the elementary rules.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://arxiv.org/abs/1306.5577">Free full text</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;r=41&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1000100001001011010111101011010010001111110011000111101101111110011010011010111100011111111110110101101010010100110001111100011110101000010100100010000111000000000100111000010001010110100001111111110111001011011001101010010101011110000111010100111010111100011110111111110010111101100010011000000001010111111101000011010000011110100011101001001010100001001100000010000110100000101010010011101100111101&amp;w=400&amp;h=200">Run rule 41</a>
               <a href="./#v=1&amp;s=2&amp;m=local&amp;r=106&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1000010111101111001110010110000110100101010111001001100111101001001110011101101101011000001011100110111111011001011010110101110100110010100101011110011000111011100100110101001000011010110011100111111111101111110111100100111000111111111011000000011010100110101000011001111111111100101000000101010111101110101111001011010011000101110101000000001001111101111011101011010001011101101100101010111111001101&amp;w=400&amp;h=200">Run rule 106</a></p>
@@ -298,7 +319,14 @@
             <p class="citation">Andrew Wuensche · 1999 · <cite>Complexity 4(3), 47–66</cite></p>
             <p>Measures how often each line of the rule table is used and how much the entropy of these counts varies over time. High variance
               points to rules with gliders, and the same counts can filter out the background. The rule here, which reads seven cells, is his first figure.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Can a program pick out rules with gliders, so that nobody has to look at thousands of pictures?</p>
+              <p><strong>Method.</strong> Wuensche takes two-color rules that read five, six or seven cells and runs them on a ring of 150 cells. At each step he counts how often each line of the rule table is used. The entropy of these counts is high when all lines are used about equally, and low when a few dominate. He then compares its average with how much it varies during the run.</p>
+              <p><strong>Result.</strong> Orderly rules have low entropy and little variation, chaotic rules high entropy and little variation. Rules with gliders stand out because their entropy keeps going up and down. This gives a practically unlimited supply of glider rules. The larger the neighborhood, the larger the share of chaotic rules. The same counts can also hide the regular background, so that only the gliders remain visible.</p>
+              <p><strong>Not settled.</strong> The borders between order, complexity and chaos were not fixed, and the share of each was not worked out. Strong variation can also come from walls between domains, not only from gliders. The size of the ring matters: on very large rings the variation averages out.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://users.sussex.ac.uk/~andywu/downloads/papers/cplex.pdf">Free full text</a>
               <a href="https://doi.org/10.1002%2F(SICI)1099-0526(199901%2F02)4%3A3%3C47%3A%3AAID-CPLX9%3E3.0.CO%3B2-V">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;rule=000001110000101101111001000011010100110010110010110111001001111101101001010111111110111100100111011100000011100101100010110111&amp;n=7&amp;d=1&amp;init=custom&amp;seed=1101011010111000101100100001001001000111111011011010010010100101001101011011111110010010001100010110111000001010101101001010011010110000111110000010011011100100101100111110100000100010001100100100101000100111100111010000110010111001010100110000101111001111001100011100101101110011101011000000010001010011011110100000101010110001010000110110010100110010010100111111001110100111100110011011011100000010&amp;w=400&amp;h=200">Run the seven-cell rule</a></p>
@@ -315,7 +343,14 @@
             <p>Compresses the diagrams: what shrinks little counts as complex. Of the 2,187 three-color totalistic rules, 1,059 do not compress well after
               50 steps, and the share grows with more colors and wider neighborhoods. The measure does not separate class 4 from chaos.
               It builds on <a href="https://arxiv.org/abs/0910.4042">an earlier paper</a> that found clusters close to Wolfram’s classes this way.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Do complex rules become more common when rules get more colors and wider neighborhoods?</p>
+              <p><strong>Method.</strong> Zenil compresses the diagram of each run, much as a ZIP program would. A diagram full of repetition shrinks a lot, an irregular one hardly at all. A rule counts as complex if at least one of its first 20 small starts, run for 50 steps, stays at more than half of its size. Two other measures, block entropy and an estimate based on very small programs, serve as a check.</p>
+              <p><strong>Result.</strong> The share of complex rules grows, fast at first and then more slowly. Among two-color totalistic rules it rises from 38% with three cells to 78% with fourteen. With three colors it is 48% for three cells and 81% in a sample for six. The other two measures show the same trend. Among the elementary rules the method picks out all rules of classes 3 and 4, and also 62, 73 and 94.</p>
+              <p><strong>Not settled.</strong> “Complex” here means hard to compress, so chaos counts too; the figures do not tell how common class 4 is. The runs are short, and the larger families were only sampled. Zenil also notes that his exact version of the classes cannot be computed, only approximated.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://arxiv.org/abs/1304.2816">Free full text</a>
               <a href="https://doi.org/10.1142%2FS0218127413501599">Journal page</a></p>
 
@@ -329,7 +364,14 @@
             <p>Changes one cell and follows how the difference spreads, separately for each pair of colors. The examples are three-color totalistic rules:
               420 is chaotic, 63, 114 and 231 stand for class IV. Code 136 is class III there, while we list it among the
               <a href="./class-4-candidates.html#code-136">class 4 candidates</a>.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> If one cell is changed, how does the change spread when a rule has more than two colors?</p>
+              <p><strong>Method.</strong> For two colors there was already a measure, the Lyapunov exponent: how fast the number of paths grows along which a change can travel. The authors extend it to any number of colors and count each kind of change separately, for example from 0 to 2 and from 2 to 0. They try it on three-color totalistic rules, with 150 cells and 75 steps, and on a model of a forest fire.</p>
+              <p><strong>Result.</strong> The examples follow Wolfram’s classes. In class I the change dies out, in class II it stays in a small area. In class III, as in code 420, all kinds of change spread evenly over a wide cone. In class IV the spread is slower and uneven: it may split into clusters, as in code 114, and one kind of change may dominate, as in code 63. The authors suggest using these two signs to tell class IV from class III, which is known to be hard.</p>
+              <p><strong>Not settled.</strong> The two signs are shown on a few chosen rules, not tested on all of them, and the paper gives no threshold for a program to use. For class IV rules the picture also depends on how long the run is.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://biblio.ugent.be/publication/01GX89WVX0AZX14PKAKSVEGMWR/file/01GX8A2Y1KTMEBVBRTG1QRZDHE.pdf">Free full text</a>
               <a href="https://doi.org/10.1063%2F5.0139849">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=231&amp;n=3&amp;d=1&amp;init=custom&amp;seed=1010100220210012111022022222220100021112122102201110000001010210110120020012220112002001021220011100010220102122212012020100211022112001122002002120211100101112122201111020012012011012112020101212011122110122201220002102112022022211002021122120001102100020200111122221101120111212220000212002012011220110012022022221101021222000211112120011212211211002222210202220000221021021010000001110002001212202&amp;w=400&amp;h=200">Run code 231</a>
@@ -349,7 +391,14 @@
             <p class="citation">Michiel Rollier, Aisling J. Daly, Jan M. Baetens · 2025 · <cite>Emergence, Complexity and Computation, 49–70</cite></p>
             <p>Shows that earlier neural networks learned to recognize the rule itself instead of the behavior. The authors build a network that
               cannot take this shortcut, and it sorts the elementary rules into the five Li–Packard classes almost without error.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Neural networks can name the class of a rule from its picture almost without error. Do they really look at the behavior?</p>
+              <p><strong>Method.</strong> Any picture of an elementary rule gives the rule away: read three cells and the one below, eight cases in all, and you have the table. The authors first show that a plain search of this kind classifies almost perfectly, and that a usual network also learns to name the exact rule. Then they build a much smaller network whose first layer sees only four cells at a time, too few for such a group, and train it on pictures that were mirrored, inverted or blurred.</p>
+              <p><strong>Result.</strong> The usual network named the exact rule in 99.85% of new pictures, a sign that it could take the shortcut. The small one, with fewer than 400 adjustable numbers, still found the right one of the five Li–Packard classes in 98% of the test pictures. It was much worse at naming the rule: 61%, even when equivalent rules counted as one.</p>
+              <p><strong>Not settled.</strong> Only elementary rules were tested. Use on rules with more colors or cells is the goal, but not yet shown. Chaotic pictures were relatively often taken for locally chaotic ones. The Li–Packard classes also have no separate place for class 4.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://arxiv.org/abs/2409.02740">Free full text</a>
               <a href="https://doi.org/10.1007%2F978-3-031-81097-8_3">Journal page</a></p>
 
@@ -393,7 +442,14 @@
             <p class="citation">Genaro J. Martínez, Andrew Adamatzky, Fangyue Chen, Leon Chua · 2012 · <cite>Complex Systems 21, 117–142</cite></p>
             <p>Looks for collisions after which the gliders fly on unchanged, like solitons. Rule 110 has them between two gliders; in rule 54
               they take several gliders at once, and the paper gives a catalog of 14.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> When two gliders meet, can both fly on unchanged, the way solitary waves in water do?</p>
+              <p><strong>Method.</strong> The authors list the gliders of rules 110 and 54 with their speeds and periods. Then they write first rows that set the gliders at exact distances, and look at what comes out of each collision.</p>
+              <p><strong>Result.</strong> In rule 110 they give 18 collisions of two gliders that both survive, and one run in which six gliders pass through one another. Rule 54 has no such collision of two gliders; it takes three or more, and the paper shows 14 cases, or 28 with their mirror images. They also add memory to rule 9: each cell uses the majority of its last four states. In that version gliders passed through each other from any random start they tried.</p>
+              <p><strong>Not settled.</strong> The collisions were found by experiment. They depend on exact timing: the same two gliders at another distance can destroy each other or turn into others. The list for rule 54 is not said to be complete. Such collisions already help to carry data in the computer built inside rule 110; for rule 54 their use in computing is only suggested.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://arxiv.org/abs/1301.6258">Free full text</a>
               <a href="https://doi.org/10.25088%2FComplexSystems.21.2.117">Journal page</a></p>
 
@@ -406,7 +462,14 @@
             <p class="citation">Hervé Sabrié, Ilkka Törmä · 2026 · <cite>Ergodic Theory and Dynamical Systems 46(9), 2293–2312</cite></p>
             <p>In rule 18 “kinks” wander through the pattern and annihilate in pairs. Since the 1980s it has been conjectured that they thin out as fast
               as random walkers do. The paper finds a gap in a published proof that they disappear at all, so even this simple rule is not settled.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> What is left of rule 18 after a very long time?</p>
+              <p><strong>Method.</strong> The paper is a mathematical proof, not an experiment. Most of the pattern of rule 18 follows the simple rule 90. The exceptions are kinks: two filled cells with an even number of empty cells between them, or none. Kinks move about, are never created, and vanish in pairs when they meet. The authors compare three exact meanings of “what is left”: patterns that can occur at any late time, patterns that keep returning from typical starts, and patterns whose probability does not fade to zero.</p>
+              <p><strong>Result.</strong> For the second meaning they describe all patterns with at most two kinks. Every pattern with no kink or with one belongs to it; of those with two, all but a few exactly described types do. It follows that the three meanings give three different answers for rule 18. The authors also find an error in a published proof from 2003 that the kinks thin out to nothing.</p>
+              <p><strong>Not settled.</strong> So it is still not proved that kinks become ever rarer from a random start, let alone at the speed conjectured since 1983, that of random walkers that annihilate when they meet. Patterns with three or more kinks are not described; the authors suggest that studying them could help.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://arxiv.org/abs/2308.12744">Free full text</a>
               <a href="https://doi.org/10.1017%2Fetds.2026.10300">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=2&amp;m=local&amp;r=18&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0011001111010111111001000000000011010001001100100001010000100110000111101101010100100010101111001010001110001000010010100100100100110100000011100010010000100001111101110000000101100110001000111011000111100001001011010100001100000001110110110011101111010000101101011111110111001011010000001010101101001000100010111010100011100100011010011011100110001011000111010001110100110001000101110111011111110010&amp;w=400&amp;h=200">Run rule 18</a></p>
@@ -426,7 +489,14 @@
             <p class="citation">Christopher G. Langton · 1990 · <cite>Physica D 42, 12–37</cite></p>
             <p>Orders rules by λ, the share of the rule table that does not lead to the quiet state. Between order and chaos the time to settle grows
               sharply, and Langton places class 4 there. The one-dimensional examples have four colors and read five cells.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Under what conditions can a system store, move and change information, as a computer must?</p>
+              <p><strong>Method.</strong> Langton uses one number, λ: the share of the rule table that does not lead to the quiet state. He raises it step by step, fills in the rest of the table at random, and watches the runs. The pictures come from rules with four colors that read five cells, on a ring of 128 cells. The measurements come from about 10,000 runs of two-dimensional rules with eight colors.</p>
+              <p><strong>Result.</strong> At low λ everything soon freezes or repeats, at high λ chaos sets in almost at once. In between, the time to settle grows sharply. In his example it is about ten steps at λ = 0.2, about 1,000 at 0.45 and about 12,000 at 0.5; after that the time to reach typical chaos gets shorter again. Moving structures and links between distant cells also appear in this zone. Langton compares it to the melting of a solid, puts class 4 there, and suggests that computing arises at this “edge of chaos.”</p>
+              <p><strong>Not settled.</strong> Langton himself calls the link between the edge and computing a conjecture. The change comes at a different λ in each series of rules, and often jumps from order to chaos without the zone in between. For small tables, such as those of the elementary rules, λ says little about behavior.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://www.osti.gov/servlets/purl/7264125">Free full text</a>
               <a href="https://doi.org/10.1016%2F0167-2789(90)90064-V">Journal page</a></p>
 
@@ -463,7 +533,14 @@
             <p class="citation">Minjie Lei · 2016 · <cite>Complex Systems 25, 285–296</cite></p>
             <p>Code 1599 is known for running 8,282 steps from a single cell before it repeats. Lei starts it on striped backgrounds instead, and it draws
               patterns of much simpler rules, among them the nested triangles of rule 150. These runs use the first rows printed in the paper.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Code 1599 is known for one kind of picture, an irregular branching tree. Can it draw anything else?</p>
+              <p><strong>Method.</strong> Earlier work mostly started it from a few cells on an empty row. Lei puts a short group of cells on a background, mostly a striped one such as 0110 repeated, tries many such first rows on a computer, and compares the pictures with those of elementary rules.</p>
+              <p><strong>Result.</strong> It can. Some starts give pictures like those of rules 4, 50, 54, 73 and 94, one group gives the nested triangles of rule 150, and others show a strip of disorder like that of rule 30. Changing a single cell of the first row can change the picture completely. Code 1599 is not alone in this: rule 94 can draw a nested pattern like that of rule 18.</p>
+              <p><strong>Not settled.</strong> The likeness was judged by eye. The paper does not check whether the new pictures last over very long runs, or explain why a given start leads to a given picture. A start that looks like rule 110 was looked for and not found. The old question, whether code 1599 always ends in repetition, stays open.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/25-4-3.pdf">Free full text</a>
               <a href="https://doi.org/10.25088%2FComplexSystems.25.4.285">Journal page</a></p>
             <p class="run"><a href="./#v=1&amp;s=3&amp;m=totalistic&amp;r=1599&amp;n=3&amp;d=1&amp;init=custom&amp;seed=0110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110212001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110&amp;w=400&amp;h=200">Run it like rule 150</a>
@@ -483,7 +560,14 @@
             <h3>Universal computation in simple one-dimensional cellular automata</h3>
             <p class="citation">Kristian Lindgren, Mats G. Nordahl · 1990 · <cite>Complex Systems 4, 299–318</cite></p>
             <p>Constructs two small universal rules: one with seven colors that reads three cells, and one with four colors that reads five.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> How few colors does a one-dimensional rule need to be able to compute anything?</p>
+              <p><strong>Method.</strong> The authors do not search among existing rules but design one. They start from a small universal Turing machine by Minsky with four symbols and seven states. Its tape becomes a row of standing cells, its head a small particle that flies along the row. Then they fill in the rule table so that every collision of the particle with a cell does what the machine would do.</p>
+              <p><strong>Result.</strong> Seven colors are enough for a rule that reads three cells, and four colors for one that reads five. Before this, the smallest known rule that reads three cells had 14 colors. By recoding they also get universal rules with three colors and nine cells, and with two colors and 17 cells. Part of the table remains free. When it was filled at random 500 times, 489 of the seven-color rules looked like class 4, but only 66 of the four-color ones.</p>
+              <p><strong>Not settled.</strong> These rules need a repeating background; on an empty row the authors needed nine and five colors. They do not claim that these numbers are the smallest, and mention rule 110 as a possible simpler case, which Cook’s proof later confirmed. They also stress that being universal says little about what a rule does from a random row.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://content.wolfram.com/sites/13/2018/02/04-3-4.pdf">Free full text</a></p>
 
           </div>
@@ -518,7 +602,14 @@
             <p class="citation">Turlough Neary, Damien Woods · 2006 · <cite>ICALP 2006, Lecture Notes in Computer Science 4051, 132–143</cite></p>
             <p>Rule 110 simulates a Turing machine in polynomial time; before, the known construction was exponentially slower. It follows that predicting
               the rule is as hard as any problem solvable in polynomial time, so a real shortcut is unlikely to exist.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> Rule 110 can compute anything, but can it do so in reasonable time? And is there a shortcut for predicting it?</p>
+              <p><strong>Method.</strong> Cook’s proof is a chain of machines that imitate one another, and one link, the tag system, is exponentially slow. The authors replace it. Their new link is a Turing machine whose tape is a circle and whose head only ever moves clockwise. They show how a cyclic tag system imitates it directly; the last step, from there to rule 110, was already fast.</p>
+              <p><strong>Result.</strong> Every link is now fast: rule 110 imitates any Turing machine with a slowdown that grows only as a power of the running time, not exponentially. It follows that predicting one cell of rule 110 after a given number of steps is among the hardest problems that can be solved in polynomial time at all. So a real shortcut, one that gives the answer far sooner even with very many processors at work, is unlikely to exist. When the paper appeared, rule 110 was the simplest cellular automaton for which this was known. Cook’s very small universal Turing machines become fast as well.</p>
+              <p><strong>Not settled.</strong> That there is no real shortcut rests on a common assumption in computer science that nobody has proved. The result is about specially prepared first rows. It does not say how hard it is to predict a random one.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://mural.maynoothuniversity.ie/id/eprint/15737/1/DW_P-completeness.pdf">Free full text</a>
               <a href="https://doi.org/10.1007%2F11786986_13">Journal page</a></p>
 
@@ -531,7 +622,14 @@
             <p class="citation">Nicolas Ollinger, Gaétan Richard · 2009 · <cite>Electronic Proceedings in Theoretical Computer Science 1, 205–214</cite></p>
             <p>Asks for more than computing: an “intrinsically universal” rule can imitate every other cellular automaton. The authors build one with
               four colors that reads three cells; the smallest one before it had six.</p>
-
+            <details class="paper-summary">
+              <summary>Summary</summary>
+              <p><strong>Question.</strong> How few colors does a rule need to imitate every other one-dimensional cellular automaton?</p>
+              <p><strong>Method.</strong> This asks for more than being able to compute anything. The authors design a rule that reads three cells and whose particles fly over a checkerboard background. Groups of parallel particles stand for numbers. When they collide, two numbers are added and the answer is looked up in a table, which is itself carried by particles. Blocks that do this fit together like tiles and act as the cells of the imitated automaton.</p>
+              <p><strong>Result.</strong> Four colors are enough; the smallest such rule before had six. The proof is fairly simple because the background leaves only one possible outcome whenever two given particles meet, so that nothing has to be synchronized by hand.</p>
+              <p><strong>Not settled.</strong> The paper does not claim that four is the smallest possible number. It uses a slightly weaker definition, in which one state of the imitated automaton may be written in several ways. Whether this is really weaker than the usual definition was not known. Some entries of the rule table are never used, so the four-color rule is in fact a small family.</p>
+              <p class="summary-note">Our summary, not the authors’ text.</p>
+            </details>
             <p class="links"><a href="https://arxiv.org/abs/0906.3227">Free full text</a>
               <a href="https://doi.org/10.4204%2FEPTCS.1.20">Journal page</a></p>
 
