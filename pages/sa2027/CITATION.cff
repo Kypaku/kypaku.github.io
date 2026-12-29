@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "SA2027: Strange Attractors Explorer"
+abstract: >-
+  An interactive WebGL viewer for strange attractors with live trajectories,
+  3D, 2D, and coordinate-time views, editable polynomial equations in any
+  dimension from 2D, custom palettes, parameter files and links, PNG stills,
+  and MP4 or WebM videos with optional parameter changes.
+authors:
+  - given-names: Andrey
+    family-names: Kypaku
+version: 0.1.0
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/Kypaku/strange-attractors"
+url: "https://kypaku.github.io/pages/sa2027/"
+keywords:
+  - strange attractors
+  - dynamical systems
+  - chaos theory
+  - three.js
+  - WebGL
+  - Vue
+  - TypeScript
